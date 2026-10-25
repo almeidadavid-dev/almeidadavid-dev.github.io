@@ -34,7 +34,7 @@ ready(() => {
     }
 
     // 2. Cerrar dropdown de detalles CV al hacer click fuera
-    const cvDetails = document.querySelector('header details[open]');
+    const cvDetails = document.querySelector('nav details[open]');
     if (cvDetails && !cvDetails.contains(e.target)) {
       cvDetails.removeAttribute('open');
     }

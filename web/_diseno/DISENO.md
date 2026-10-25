@@ -46,13 +46,21 @@ Cada cápsula: `<section class="st" id="..." data-est="..." data-cod="E-01" data
 ## Mapeo de cápsulas
 | Cápsula | id | data-est | data-cod | Forma de nodo | Celdas |
 |---|---|---|---|---|---|
-| hero | hero | recibido | Entrada | f-pildora | CTAs como `.btn` |
+| hero | hero | recibido | Entrada | f-pildora | CTAs + lente |
 | about | sobre-mi | perfilado | E-01 | f-cuadrado | 3 métricas |
-| services | expertise | costeado | E-02 | f-rombo | 3 tarjetas |
-| projects | proyectos | automatizado | E-03 | f-para | 4 tarjetas |
-| timeline | trayectoria | contabilizado | E-04 | f-hexa | hitos como `.log` con chips vN |
-| footer | contacto | entregado | E-05 | f-pildora | `.cajetin` con contacto y CVs |
-Los ids deben coincidir con las anclas existentes del navbar.
+| services | expertise | costeado | E-02 | f-rombo | 3 tarjetas details.celda |
+| projects | proyectos | automatizado | E-03 | f-para | 3 tarjetas details.celda |
+| timeline | trayectoria | contabilizado | E-04 | f-hexa | hitos + gantt |
+| footer | contacto | entregado | E-05 | f-pildora | `.cajetin` con email y redes |
+
+## Nuevos componentes
+- **lente**: filtro por `data-perfil` (contable/operaciones/frontend). Botones en hero y panel lateral. Clave `ui.lente.*`.
+- **details.celda**: tarjetas plegables usando `<details>` con `data-perfil`. Primer elemento `open`.
+- **gantt**: plano de tiempos `.gantt` con barras `.gantt-barra` estilo CSS custom properties `--ini`/`--dur`.
+- **data-cv**: enlaces CV descarga con atributo `data-cv="contable|hibrido|frontend"`.
+
+## Mobile bar
+En `<48rem` el navbar muestra solo logo y ES/EN/tema/hamburguesa. Trazabilidad y CV al menú hamburguesa. Objetivos táctiles >=44px. #estado fijo abajo.
 
 ## Textos de interfaz nuevos (ES / EN)
 estados: recibido / received, perfilado / profiled, costeado / costed, automatizado / automated, contabilizado / booked, entregado / delivered. Prefijo del estado: "Pedido 0001:" / "Order 0001:". Botones: Trazabilidad / Traceability, Ceniza / Plano = Ash / Plan. Panel: "Fuente:" / "Source:". Nombres de panel: Inicio, Perfil, Expertise, Proyectos, Trayectoria, Contacto (y su EN).

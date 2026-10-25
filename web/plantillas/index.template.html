@@ -2,7 +2,6 @@
 <html lang="es" data-tema="ceniza">
 <head>
   <!-- @@include(componentes/head-base.html) -->
-  <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}document.documentElement.classList.add('js')</script>
 </head>
 <body>
   
@@ -36,6 +35,13 @@
       <!-- @@include(componentes/footer.html) -->
     </div>
     <aside class="panel" aria-label="Estaciones">
+      <div class="lente lente-panel font-mono text-xs">
+        <span class="text-tenue mb-1" data-i18n="ui.lente.label">Ver como:</span>
+        <button type="button" data-lente-btn="todo" aria-pressed="true" data-i18n="ui.lente.todo">Todo</button>
+        <button type="button" data-lente-btn="contable" aria-pressed="false" data-i18n="ui.lente.contable">Contable</button>
+        <button type="button" data-lente-btn="operaciones" aria-pressed="false" data-i18n="ui.lente.operaciones">Operaciones y e-commerce</button>
+        <button type="button" data-lente-btn="frontend" aria-pressed="false" data-i18n="ui.lente.frontend">Frontend y automatización</button>
+      </div>
       <ol></ol>
       <p id="fuente"></p>
     </aside>

@@ -18,10 +18,12 @@
     });
 
     // Trazabilidad: cada cifra con data-fuente muestra su origen
-    const traza = $('#traza');
-    if (traza) traza.addEventListener('click', e => {
-      const on = document.body.classList.toggle('traza');
-      e.currentTarget.setAttribute('aria-pressed', on);
+    const botonesTraza = $$('#traza, #traza-movil');
+    botonesTraza.forEach(btn => {
+      btn.addEventListener('click', e => {
+        const on = document.body.classList.toggle('traza');
+        botonesTraza.forEach(b => b.setAttribute('aria-pressed', on));
+      });
     });
     const fb = $('#fuente');
     const mostrar = e => { const f = e.target.closest && e.target.closest('[data-fuente]'); if (f && fb) fb.textContent = 'Fuente: ' + f.dataset.fuente; };

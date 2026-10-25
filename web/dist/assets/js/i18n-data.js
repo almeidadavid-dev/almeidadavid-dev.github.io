@@ -32,7 +32,7 @@ const i18nData = {
     "about.eyebrow": "Perfil Híbrido & Resiliencia Operativa",
     "about.title": "Visión Estratégica, Control Numérico y Ejecución Técnica",
     "about.p1": "No solo construyo sitios web ultrarrápidos; entiendo de primera mano si un modelo de negocio o un e-commerce es financieramente sostenible. Mi formación como Licenciado en Contabilidad y Finanzas (Univ. de La Habana, 2014) se combina con más de una década auditando balances, parametrizando ERPs (Odoo) y optimizando márgenes mediante escandallos técnicos.",
-    "about.p2": "Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético (Perfil DISC C/D), capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos.",
+    "about.p2": "Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético, capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos.",
     "about.stat1.num": "+10",
     "about.stat1.label": "Años de Experiencia Acumulada",
     "about.stat2.num": "+10.000",
@@ -151,7 +151,12 @@ const i18nData = {
     "ui.panel.proyectos": "Proyectos",
     "ui.panel.trayectoria": "Trayectoria",
     "ui.panel.contacto": "Contacto",
-    "ui.entrada": "Entrada"
+    "ui.entrada": "Entrada",
+    "ui.lente.label": "Ver como:",
+    "ui.lente.todo": "Todo",
+    "ui.lente.contable": "Contable",
+    "ui.lente.operaciones": "Operaciones y e-commerce",
+    "ui.lente.frontend": "Frontend y automatización"
   },
 
   en: {
@@ -181,7 +186,7 @@ const i18nData = {
     "about.eyebrow": "Hybrid Profile & Operational Resilience",
     "about.title": "Strategic Vision, Numerical Control, and Technical Execution",
     "about.p1": "I don't just build lightning-fast websites; I understand firsthand whether a business model or e-commerce is financially sustainable. My background in Accounting and Finance (Univ. of Havana, 2014) pairs with over a decade auditing balance sheets, configuring ERPs (Odoo), and optimizing margins through technical recipe costing.",
-    "about.p2": "Accustomed to operating in complex, resource-constrained environments, I bring a data-driven mindset, ethical rigor (DISC C/D profile), the ability to audit massive inventories (10,000+ SKUs), and the skill to build static web solutions without heavy dependencies or superfluous costs to European SMBs.",
+    "about.p2": "Accustomed to operating in complex, resource-constrained environments, I bring a data-driven mindset, ethical rigor, the ability to audit massive inventories (10,000+ SKUs), and the skill to build static web solutions without heavy dependencies or superfluous costs to European SMBs.",
     "about.stat1.num": "10+",
     "about.stat1.label": "Years of Cumulative Experience",
     "about.stat2.num": "10,000+",
@@ -300,7 +305,12 @@ const i18nData = {
     "ui.panel.proyectos": "Projects",
     "ui.panel.trayectoria": "Experience",
     "ui.panel.contacto": "Contact",
-    "ui.entrada": "Entry"
+    "ui.entrada": "Entry",
+    "ui.lente.label": "View as:",
+    "ui.lente.todo": "All",
+    "ui.lente.contable": "Accounting",
+    "ui.lente.operaciones": "Operations & E-commerce",
+    "ui.lente.frontend": "Frontend & Automation"
   }
 };
 

@@ -2,6 +2,7 @@
 <html lang="es" data-tema="ceniza">
 <head>
   <link rel="preload" href="./assets/fonts/bigshoulders-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -56,7 +57,6 @@
 }
 </script>
 
-  <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}document.documentElement.classList.add('js')</script>
 </head>
 <body>
   
@@ -67,8 +67,11 @@
 
   <!-- Navegación Principal / Barra -->
   <nav class="barra">
-  <span id="estado" data-pref="Pedido 0001:" data-pref-key="ui.order_prefix" aria-live="polite">Pedido 0001: recibido</span>
-  <div class="flex items-center gap-2">
+  <span id="estado" class="hidden md:inline" data-pref="Pedido 0001:" data-pref-key="ui.order_prefix" aria-live="polite">Pedido 0001: recibido</span>
+  
+  <a href="#" class="logo font-display font-extrabold text-lg md:hidden" data-i18n="brand.name">David Almeida</a>
+
+  <div class="flex items-center gap-2 ml-auto">
     <!-- Anclas de navegación principales -->
     <div class="hidden md:flex items-center gap-4 text-xs font-mono">
       <a href="#sobre-mi" data-i18n="nav.about" class="text-tenue hover:text-texto transition-colors">Sobre Mí</a>
@@ -78,7 +81,7 @@
       <a href="#contacto" data-i18n="nav.contact" class="text-tenue hover:text-texto transition-colors">Contacto</a>
     </div>
 
-    <button type="button" id="traza" aria-pressed="false" data-i18n="ui.traceability">Trazabilidad</button>
+    <button type="button" id="traza" class="hidden md:inline-flex" aria-pressed="false" data-i18n="ui.traceability">Trazabilidad</button>
     <button type="button" id="tema" data-i18n="ui.theme">Ceniza / Plano</button>
     
     <!-- Selector i18n -->
@@ -88,7 +91,7 @@
     </div>
 
     <!-- Dropdown Descargar CV -->
-    <details class="relative">
+    <details class="relative hidden md:block">
       <summary class="cursor-pointer list-none inline-flex items-center gap-1.5 px-3 py-2 border border-trazo bg-capa text-texto text-xs font-medium hover:bg-linea transition-colors">
         <span data-i18n="btn.cv">Descargar CV</span>
         <svg class="w-4 h-4 ml-1 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -96,15 +99,15 @@
         </svg>
       </summary>
       <div class="absolute right-0 mt-2 w-64 bg-capa border border-linea p-2 z-50 text-xs space-y-1">
-        <a href="../outputs/cv_contable_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="../outputs/cv_contable_final.pdf" download data-cv="contable" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
           Variante 1: Finanzas &amp; Controller
         </a>
-        <a href="../outputs/cv_hibrido_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="../outputs/cv_hibrido_final.pdf" download data-cv="hibrido" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
           Variante 2: Operaciones &amp; E-commerce
         </a>
-        <a href="../outputs/cv_creativo_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="../outputs/cv_creativo_final.pdf" download data-cv="frontend" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
           Variante 3: Frontend &amp; Web
         </a>
@@ -112,16 +115,28 @@
     </details>
 
     <!-- Botón Menú Móvil -->
-    <button type="button" data-mobile-menu-toggle class="md:hidden px-3 py-2 border border-trazo bg-capa text-texto text-xs font-mono">☰</button>
+    <button type="button" data-mobile-menu-toggle class="md:hidden px-3 py-2 border border-trazo bg-capa text-texto text-xs font-mono" style="min-width:44px;min-height:44px">☰</button>
   </div>
 
   <!-- Panel Menú Móvil Desplegable -->
   <div data-nav-menu class="hidden absolute top-full left-0 right-0 bg-capa border-b border-linea p-4 z-50 md:hidden flex flex-col gap-2 font-mono text-xs">
-    <a href="#sobre-mi" data-i18n="nav.about" class="py-2 text-tenue hover:text-texto">Sobre Mí</a>
-    <a href="#expertise" data-i18n="nav.services" class="py-2 text-tenue hover:text-texto">Áreas de Expertise</a>
-    <a href="#proyectos" data-i18n="nav.projects" class="py-2 text-tenue hover:text-texto">Proyectos</a>
-    <a href="#trayectoria" data-i18n="nav.timeline" class="py-2 text-tenue hover:text-texto">Trayectoria</a>
-    <a href="#contacto" data-i18n="nav.contact" class="py-2 text-tenue hover:text-texto">Contacto</a>
+    <a href="#sobre-mi" data-i18n="nav.about" class="py-2 text-tenue hover:text-texto border-b border-linea">Sobre Mí</a>
+    <a href="#expertise" data-i18n="nav.services" class="py-2 text-tenue hover:text-texto border-b border-linea">Áreas de Expertise</a>
+    <a href="#proyectos" data-i18n="nav.projects" class="py-2 text-tenue hover:text-texto border-b border-linea">Proyectos</a>
+    <a href="#trayectoria" data-i18n="nav.timeline" class="py-2 text-tenue hover:text-texto border-b border-linea">Trayectoria</a>
+    <a href="#contacto" data-i18n="nav.contact" class="py-2 text-tenue hover:text-texto border-b border-linea">Contacto</a>
+    
+    <div class="py-2 flex flex-col gap-2">
+      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="ui.traceability">Trazabilidad</span>
+      <button type="button" id="traza-movil" class="btn text-left justify-start" data-i18n="ui.traceability">Activar Trazabilidad</button>
+    </div>
+
+    <div class="py-2 flex flex-col gap-2">
+      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="btn.cv">Descargar CV</span>
+      <a href="../outputs/cv_contable_final.pdf" download class="py-2 text-texto">Variante 1: Finanzas &amp; Controller</a>
+      <a href="../outputs/cv_hibrido_final.pdf" download class="py-2 text-texto">Variante 2: Operaciones &amp; E-commerce</a>
+      <a href="../outputs/cv_creativo_final.pdf" download class="py-2 text-texto">Variante 3: Frontend &amp; Web</a>
+    </div>
   </div>
 </nav>
 
@@ -142,6 +157,13 @@
   <div class="flex flex-wrap gap-4 pt-4">
     <a href="#proyectos" class="btn btn-senal" data-i18n="hero.cta.primary">Ver Proyectos</a>
     <a href="#contacto" class="btn" data-i18n="hero.cta.secondary">Contactar Directo</a>
+  </div>
+  <div class="lente lente-hero font-mono text-xs">
+    <span class="text-tenue" data-i18n="ui.lente.label">Ver como:</span>
+    <button type="button" data-lente-btn="todo" aria-pressed="true" data-i18n="ui.lente.todo">Todo</button>
+    <button type="button" data-lente-btn="contable" aria-pressed="false" data-i18n="ui.lente.contable">Contable</button>
+    <button type="button" data-lente-btn="operaciones" aria-pressed="false" data-i18n="ui.lente.operaciones">Operaciones y e-commerce</button>
+    <button type="button" data-lente-btn="frontend" aria-pressed="false" data-i18n="ui.lente.frontend">Frontend y automatización</button>
   </div>
 </section>
 
@@ -182,33 +204,33 @@
   <p class="tag"><span data-i18n="services.eyebrow">Competencias Clave</span></p>
   <h2 data-i18n="services.title">Tres Capas de Valor para Tu Empresa</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-    <div class="celda space-y-4">
-      <h3 class="text-lg font-display" data-i18n="services.card1.title">Finanzas Operativas &amp; Control de Gestión</h3>
+    <details class="celda space-y-4" data-perfil="contable" open>
+      <summary><span data-i18n="services.card1.title">Finanzas Operativas &amp; Control de Gestión</span></summary>
       <p class="sub text-sm" data-i18n="services.card1.desc">Dirección contable integral, saneamiento de balances, gestión de tesorería (cash flow), liquidación corporativa y prevención de contingencias fiscales.</p>
       <ul class="space-y-2 text-xs font-num text-tenue">
         <li>✓ <span data-i18n="services.card1.f1">Fichas de coste y escandallos multinivel (+50 referencias)</span></li>
         <li>✓ <span data-i18n="services.card1.f2">Parametrización Odoo ERP (Contabilidad, RRHH, Almacén)</span></li>
         <li>✓ <span data-i18n="services.card1.f3">Reorganización de costes por hora/máquina y pricing</span></li>
       </ul>
-    </div>
-    <div class="celda space-y-4">
-      <h3 class="text-lg font-display" data-i18n="services.card2.title">Dirección Operativa &amp; E-commerce</h3>
+    </details>
+    <details class="celda space-y-4" data-perfil="operaciones">
+      <summary><span data-i18n="services.card2.title">Dirección Operativa &amp; E-commerce</span></summary>
       <p class="sub text-sm" data-i18n="services.card2.desc">Gestión end-to-end de negocios digitales y manufactura ligera: inventarios masivos, logística de pedidos, proveedores internacionales y preprensa.</p>
       <ul class="space-y-2 text-xs font-num text-tenue">
         <li>✓ <span data-i18n="services.card2.f1">Gestión de catálogo e-commerce en WooCommerce (WordPress)</span></li>
         <li>✓ <span data-i18n="services.card2.f2">Auditoría de stock masivo y régimen de consignación</span></li>
         <li>✓ <span data-i18n="services.card2.f3">Diseño vectorial de producción (CorelDRAW) y troquelado</span></li>
       </ul>
-    </div>
-    <div class="celda space-y-4">
-      <h3 class="text-lg font-display" data-i18n="services.card3.title">Desarrollo Frontend &amp; Automatización</h3>
+    </details>
+    <details class="celda space-y-4" data-perfil="frontend">
+      <summary><span data-i18n="services.card3.title">Desarrollo Frontend &amp; Automatización</span></summary>
       <p class="sub text-sm" data-i18n="services.card3.desc">Maquetación web de ultra-alto rendimiento (PageSpeed 98-100) en HTML5 semántico, Tailwind CSS y JavaScript puro, libre de mantenimiento complejo.</p>
       <ul class="space-y-2 text-xs font-num text-tenue">
         <li>✓ <span data-i18n="services.card3.f1">Arquitectura de webs estáticas con motores Node.js custom</span></li>
         <li>✓ <span data-i18n="services.card3.f2">Motores i18n nativos e interfaces adaptadas a 3G/4G</span></li>
         <li>✓ <span data-i18n="services.card3.f3">Web Scraping comercial con Python e integración de IA</span></li>
       </ul>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -219,39 +241,45 @@
   <p class="tag"><span data-i18n="projects.eyebrow">Portafolio Seleccionado</span></p>
   <h2 data-i18n="projects.title">Casos Reales: De los Números al Código</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-    <div class="celda space-y-3">
-      <h3 class="text-lg font-display" data-i18n="projects.p1.title">Fabrikios — Producciones Gráficas</h3>
-      <p class="text-xs font-num text-tenue" data-i18n="projects.p1.role">Co-Fundador &amp; E-commerce Operations Manager</p>
+    <details class="celda space-y-3" data-perfil="operaciones" open>
+      <summary class="flex flex-wrap items-baseline gap-2">
+        <span data-i18n="projects.p1.title">Fabrikios — Producciones Gráficas</span>
+        <div class="flex flex-wrap gap-1">
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p1.tag1">WooCommerce</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p1.tag2">Escandallos &amp; Pricing</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p1.tag3">SEO / AIDA</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p1.tag4">CorelDRAW Preprensa</span>
+        </div>
+      </summary>
+      <p class="text-xs font-num text-tenue mt-2" data-i18n="projects.p1.role">Co-Fundador &amp; E-commerce Operations Manager</p>
       <p class="sub text-sm" data-i18n="projects.p1.desc">Micro-pyme de papelería personalizada y producción gráfica B2B/B2C. Gestión integral de operaciones, backend WooCommerce (WordPress) con plugin propio de snippets PHP/CSS, SEO on-page y captación orgánica multicanal (2.000-4.000 interacciones/mes). Despacho de 50-60 pedidos/mes en temporada alta canalizados mediante atención personalizada (WhatsApp/redes) por limitaciones de infraestructura bancaria local.</p>
-      <div class="flex flex-wrap gap-1 pt-2">
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p1.tag1">WooCommerce</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p1.tag2">Escandallos &amp; Pricing</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p1.tag3">SEO / AIDA</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p1.tag4">CorelDRAW Preprensa</span>
-      </div>
-    </div>
-    <div class="celda space-y-3">
-      <h3 class="text-lg font-display" data-i18n="projects.p2.title">Trazio Studio — Desarrollo Web Estático</h3>
-      <p class="text-xs font-num text-tenue" data-i18n="projects.p2.role">Lead Web Architect &amp; Creador</p>
+    </details>
+    <details class="celda space-y-3" data-perfil="frontend">
+      <summary class="flex flex-wrap items-baseline gap-2">
+        <span data-i18n="projects.p2.title">Trazio Studio — Desarrollo Web Estático</span>
+        <div class="flex flex-wrap gap-1">
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p2.tag1">HTML5 / Tailwind CLI</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p2.tag2">Vanilla JS (ES6+)</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p2.tag3">Node.js Compilador</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p2.tag4">PageSpeed 98-100</span>
+        </div>
+      </summary>
+      <p class="text-xs font-num text-tenue mt-2" data-i18n="projects.p2.role">Lead Web Architect &amp; Creador</p>
       <p class="sub text-sm" data-i18n="projects.p2.desc">Estudio de desarrollo web enfocado en el máximo rendimiento (Google PageSpeed 98-100). Implementación de arquitectura estática basada en HTML5 semántico, Tailwind CSS CLI, Vanilla JS y script Node.js custom (compilar.js) para inyección modular de componentes, motor i18n bilingüe nativo sin librerías externas y cero coste de servidor.</p>
-      <div class="flex flex-wrap gap-1 pt-2">
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p2.tag1">HTML5 / Tailwind CLI</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p2.tag2">Vanilla JS (ES6+)</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p2.tag3">Node.js Compilador</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p2.tag4">PageSpeed 98-100</span>
-      </div>
-    </div>
-    <div class="celda space-y-3">
-      <h3 class="text-lg font-display" data-i18n="projects.p3.title">Quota S.R.L. — Parametrización Odoo ERP</h3>
-      <p class="text-xs font-num text-tenue" data-i18n="projects.p3.role">Director Financiero y de Operaciones</p>
+    </details>
+    <details class="celda space-y-3" data-perfil="contable">
+      <summary class="flex flex-wrap items-baseline gap-2">
+        <span data-i18n="projects.p3.title">Quota S.R.L. — Parametrización Odoo ERP</span>
+        <div class="flex flex-wrap gap-1">
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p3.tag1">Odoo ERP</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p3.tag2">Tesorería / Cash Flow</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p3.tag3">Fichas de Importación</span>
+          <span class="text-[0.6rem] font-num border border-linea text-texto px-1 py-0.2" data-i18n="projects.p3.tag4">Modelos Excel</span>
+        </div>
+      </summary>
+      <p class="text-xs font-num text-tenue mt-2" data-i18n="projects.p3.role">Director Financiero y de Operaciones</p>
       <p class="sub text-sm" data-i18n="projects.p3.desc">Configuración e implantación completa de Odoo ERP para Pyme de 12 a 14 colaboradores: módulos de Contabilidad, Almacén, Consignaciones Internacionales, RRHH y Cajas. Creación de puentes de integración entre exportaciones Odoo y modelos dinámicos en Excel para la emisión de Estados Financieros oficiales ante organismos tributarios.</p>
-      <div class="flex flex-wrap gap-1 pt-2">
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p3.tag1">Odoo ERP</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p3.tag2">Tesorería / Cash Flow</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p3.tag3">Fichas de Importación</span>
-        <span class="text-[0.65rem] font-num border border-linea text-texto px-1.5 py-0.5" data-i18n="projects.p3.tag4">Modelos Excel</span>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -261,8 +289,18 @@
   <i class="nodo f-hexa"></i>
   <p class="tag"><span data-i18n="timeline.eyebrow">Historial Profesional</span></p>
   <h2 data-i18n="timeline.title">+10 Años de Experiencia Continuada</h2>
+  <div class="gantt"><div class="gantt-in">
+    <div class="gantt-eje"><span style="--ini:0%">2014</span><span style="--ini:30.8%">2018</span><span style="--ini:61.5%">2022</span><span style="--ini:92.3%">2026</span></div>
+    <div class="gantt-fila"><div class="gantt-barra actual" style="--ini:78.85%;--dur:21.15%" data-perfil="operaciones">Fabrikios</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:61.54%;--dur:18.59%" data-perfil="contable">Quota S.R.L.</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:64.74%;--dur:11.54%" data-perfil="contable">Grupo Creativo Avanz</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:59.62%;--dur:19.23%" data-perfil="contable">CNA Cooperativa J.M. Galardi</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:19.87%;--dur:41.67%" data-perfil="contable">GESIN</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:40.38%;--dur:2.56%" data-perfil="operaciones">Restaurante As Café</div></div>
+    <div class="gantt-fila"><div class="gantt-barra" style="--ini:5.13%;--dur:14.10%" data-perfil="contable">Universidad de La Habana</div></div>
+  </div></div>
   <ul class="log space-y-4 my-6">
-    <li>
+    <li data-perfil="operaciones">
       <b>v7</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job1.date">Abr 2024 – Presente</div>
@@ -271,7 +309,7 @@
         <p class="sub text-sm" data-i18n="timeline.job1.desc">Dirección operativa, optimización de catálogo, control de costes unitarios, diseño vectorial en CorelDRAW y administración técnica de tienda online en WooCommerce.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="contable">
       <b>v6</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job2.date">Ene 2022 – May 2024</div>
@@ -280,7 +318,7 @@
         <p class="sub text-sm" data-i18n="timeline.job2.desc">Liderazgo contable y administrativo para 12-14 colaboradores. Parametrización integral de Odoo ERP, diseño de fichas de coste de importación y gestión de tesorería.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="contable">
       <b>v5</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job3.date">May 2022 – Nov 2023</div>
@@ -289,7 +327,7 @@
         <p class="sub text-sm" data-i18n="timeline.job3.desc">Auditoría contable, reconstrucción de registros históricos en Excel, reestructuración de pricing por hora/máquina y gestión de nóminas para 15 trabajadores.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="contable">
       <b>v4</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job4.date">Oct 2021 – Abr 2024</div>
@@ -298,7 +336,7 @@
         <p class="sub text-sm" data-i18n="timeline.job4.desc">Control de costes por proyecto de ejecución, liquidación corporativa legal de la sociedad, elaboración de modelo de reparto patrimonial notariado y tasación de activos fijos.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="contable">
       <b>v3</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job5.date">Ago 2016 – Ene 2022</div>
@@ -307,7 +345,7 @@
         <p class="sub text-sm" data-i18n="timeline.job5.desc">Auditoría de inventarios masivos (+10.000 SKUs acumulados), saneamiento de balances de submayores, modelos relacionales en Excel y regularización fiscal de mermas.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="operaciones">
       <b>v2</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job6.date">Abr 2019 – Ago 2019</div>
@@ -316,7 +354,7 @@
         <p class="sub text-sm" data-i18n="timeline.job6.desc">Diseño del sistema de costes, confección de +50 escandallos técnicos (gastronomía/coctelería), parametrización de ERP Axispos y protocolos de control de stock.</p>
       </div>
     </li>
-    <li>
+    <li data-perfil="contable">
       <b>v1</b>
       <div class="space-y-1">
         <div class="text-xs font-num text-tenue" data-i18n="timeline.job7.date">Sep 2014 – Jul 2016</div>
@@ -340,10 +378,6 @@
     <div>
       <dt data-i18n="contact.email.label">Correo Profesional</dt>
       <dd><a href="mailto:dalmeida.cu@gmail.com" class="hover:text-senal">dalmeida.cu@gmail.com</a></dd>
-    </div>
-    <div>
-      <dt data-i18n="contact.phone.label">Teléfono Directo</dt>
-      <dd><a href="tel:+5353200426" class="hover:text-senal">+53 53200426</a></dd>
     </div>
     <div class="ancho">
       <dt data-i18n="contact.location.label">Ubicación / Traslado</dt>
@@ -383,6 +417,13 @@
 
     </div>
     <aside class="panel" aria-label="Estaciones">
+      <div class="lente lente-panel font-mono text-xs">
+        <span class="text-tenue mb-1" data-i18n="ui.lente.label">Ver como:</span>
+        <button type="button" data-lente-btn="todo" aria-pressed="true" data-i18n="ui.lente.todo">Todo</button>
+        <button type="button" data-lente-btn="contable" aria-pressed="false" data-i18n="ui.lente.contable">Contable</button>
+        <button type="button" data-lente-btn="operaciones" aria-pressed="false" data-i18n="ui.lente.operaciones">Operaciones y e-commerce</button>
+        <button type="button" data-lente-btn="frontend" aria-pressed="false" data-i18n="ui.lente.frontend">Frontend y automatización</button>
+      </div>
       <ol></ol>
       <p id="fuente"></p>
     </aside>
@@ -392,6 +433,7 @@
   <script src="./assets/js/i18n-data.js"></script>
   <script src="./assets/js/i18n-core.js"></script>
   <script src="./assets/js/pedido.js" defer></script>
+  <script src="./assets/js/lente.js" defer></script>
   <script src="./assets/js/app.js"></script>
 </body>
 </html>
