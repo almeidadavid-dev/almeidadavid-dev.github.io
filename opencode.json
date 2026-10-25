@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "cmo-strategist": {
+      "mode": "subagent",
+      "description": "Copy web, narrativa de marca y LinkedIn.",
+      "tools": { "webfetch": false, "bash": false }
+    },
+    "cv-strategist": {
+      "mode": "subagent",
+      "description": "CVs ATS por variante para el mercado español.",
+      "tools": { "webfetch": false, "bash": false }
+    },
+    "web-architect": {
+      "mode": "subagent",
+      "description": "Maquetación estática HTML5 + Tailwind CLI + Vanilla JS.",
+      "tools": { "webfetch": false }
+    },
+    "qa-auditor": {
+      "mode": "subagent",
+      "description": "Auditoría factual de entregables contra profile_raw.md.",
+      "tools": { "webfetch": false, "bash": false }
+    }
+  }
+}

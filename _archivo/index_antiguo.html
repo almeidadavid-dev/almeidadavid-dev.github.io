@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="description" content="David Almeida — Controller, Operaciones & Frontend de Alto Rendimiento. +10 años de experiencia. Ciudadano español, disponibilidad inmediata.">
+<meta name="author" content="David Almeida Fernández">
+<link rel="canonical" href="https://dalmeida.dev/">
+
+<!-- Open Graph / Redes Sociales -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="David Almeida | Finanzas Operativas & Desarrollo Frontend">
+<meta property="og:description" content="Uniendo control financiero riguroso, dirección de operaciones y desarrollo web estático de ultra-alto rendimiento.">
+<meta property="og:url" content="https://dalmeida.dev/">
+<meta property="og:image" content="https://dalmeida.dev/assets/img/og-preview.webp">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./assets/css/output.css">
+<title data-i18n="head.title">David Almeida | Finanzas, Operaciones & Desarrollo Frontend</title>
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dalmeida.dev/#person",
+      "name": "David Almeida Fernández",
+      "jobTitle": "Controller Financiero & Desarrollador Frontend",
+      "url": "https://dalmeida.dev/",
+      "sameAs": [
+        "https://linkedin.com/in/dalmeida",
+        "https://github.com/dalmeida90"
+      ],
+      "knowsAbout": [
+        "Contabilidad y Finanzas",
+        "Control de Gestión",
+        "Odoo ERP",
+        "E-commerce Operations",
+        "Frontend Development",
+        "Tailwind CSS",
+        "JavaScript"
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+  
+  <!-- Navegación Principal -->
+  <header class="sticky top-0 z-50 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <!-- Logo / Marca -->
+      <a href="#hero" class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/30 text-sky-400 font-mono font-bold text-sm">DA</span>
+        <span class="font-bold text-slate-100 text-lg" data-i18n="brand.name">David Almeida</span>
+        <span class="hidden lg:inline text-xs font-mono text-slate-400" data-i18n="brand.role">Controller, Operaciones &amp; Frontend</span>
+      </a>
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-300">
+        <a href="#sobre-mi" class="hover:text-sky-400 transition-colors" data-i18n="nav.about">Sobre Mí</a>
+        <a href="#expertise" class="hover:text-sky-400 transition-colors" data-i18n="nav.services">Áreas de Expertise</a>
+        <a href="#proyectos" class="hover:text-sky-400 transition-colors" data-i18n="nav.projects">Proyectos</a>
+        <a href="#trayectoria" class="hover:text-sky-400 transition-colors" data-i18n="nav.timeline">Trayectoria</a>
+        <a href="#contacto" class="hover:text-sky-400 transition-colors" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <!-- Bloque de Acciones Desktop -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Selector i18n -->
+        <div class="flex items-center gap-1 bg-slate-900/60 rounded-lg border border-slate-700 p-0.5">
+          <button type="button" data-set-lang="es" class="px-2 py-1 text-xs font-mono rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">ES</button>
+          <button type="button" data-set-lang="en" class="px-2 py-1 text-xs font-mono rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">EN</button>
+        </div>
+        <!-- Dropdown Descargar CV -->
+        <details class="relative">
+          <summary class="cursor-pointer list-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors">
+            <span data-i18n="btn.cv">Descargar CV</span>
+            <svg class="w-4 h-4 ml-1 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <div class="absolute right-0 mt-2 w-64 bg-slate-900/95 border border-slate-800 rounded-xl shadow-xl p-2 z-50 text-xs space-y-1">
+            <a href="../outputs/cv_contable_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-slate-200 rounded-lg hover:bg-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
+              Variante 1: Finanzas &amp; Controller
+            </a>
+            <a href="../outputs/cv_hibrido_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-slate-200 rounded-lg hover:bg-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
+              Variante 2: Operaciones &amp; E-commerce
+            </a>
+            <a href="../outputs/cv_creativo_final.pdf" download class="flex items-center gap-2 px-3 py-2 text-slate-200 rounded-lg hover:bg-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
+              Variante 3: Frontend &amp; Web
+            </a>
+          </div>
+        </details>
+        <!-- CTA Contacto Desktop -->
+        <a href="#contacto" class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm shadow-blue-500/20 transition-all" data-i18n="btn.contact">Contactar</a>
+        <!-- Botón Menú Móvil -->
+        <button type="button" data-mobile-menu-toggle aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Menú Desplegable Móvil -->
+  <div data-nav-menu class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 px-4 pt-4 pb-6 space-y-6">
+    <div class="flex flex-col space-y-4 text-sm font-medium text-slate-300">
+      <a href="#sobre-mi" class="hover:text-sky-400 transition-colors" data-i18n="nav.about">Sobre Mí</a>
+      <a href="#expertise" class="hover:text-sky-400 transition-colors" data-i18n="nav.services">Áreas de Expertise</a>
+      <a href="#proyectos" class="hover:text-sky-400 transition-colors" data-i18n="nav.projects">Proyectos</a>
+      <a href="#trayectoria" class="hover:text-sky-400 transition-colors" data-i18n="nav.timeline">Trayectoria</a>
+      <a href="#contacto" class="hover:text-sky-400 transition-colors" data-i18n="nav.contact">Contacto</a>
+    </div>
+    <div class="pt-2 border-t border-slate-800 flex flex-col gap-2 text-xs">
+      <span data-i18n="btn.cv" class="text-slate-400">Descargar CV</span>
+      <a href="../outputs/cv_contable_final.pdf" download class="text-slate-300 hover:text-white" download>Variante 1: Finanzas &amp; Controller</a>
+      <a href="../outputs/cv_hibrido_final.pdf" download class="text-slate-300 hover:text-white">Variante 2: Operaciones &amp; E-commerce</a>
+      <a href="../outputs/cv_creativo_final.pdf" download class="text-slate-300 hover:text-white">Variante 3: Frontend &amp; Web</a>
+    </div>
+  </div>
+</header>
+
+
+  <main id="main-content">
+    <!-- Hero / Portada -->
+    <section id="hero" class="relative min-h-[85vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 bg-slate-950 overflow-hidden">
+  <!-- Efecto de fondo: Resplandor radial -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] sm:w-[720px] sm:h-[720px] bg-gradient-to-br from-blue-600/40 via-sky-400/20 to-indigo-600/40 rounded-full filter blur-[80px]"></div>
+  </div>
+  <!-- Contenido Principal -->
+  <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+    <!-- Píldora Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span data-i18n="hero.badge">Nacionalidad Española · Disponibilidad Inmediata</span>
+    </div>
+    <!-- Eyebrow -->
+    <p class="font-mono text-sm tracking-widest uppercase text-sky-400" data-i18n="hero.eyebrow">Finanzas Operativas &amp; Desarrollo Frontend</p>
+    <!-- H1 (El ÚNICO de la web) -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight" data-i18n="hero.title">El puente entre el control financiero y el código de alto rendimiento</h1>
+    <!-- Descripción -->
+    <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="hero.description">Licenciado en Contabilidad y Finanzas con +10 años de experiencia uniendo dirección contable, optimización de costes (pricing/escandallos), gestión de e-commerce y desarrollo web estático orientado al ROI.</p>
+    <!-- CTAs Dobles -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-4">
+      <a href="#proyectos" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-500/20 transition-all duration-200 gap-2 group" data-i18n="hero.cta.primary">
+        Ver Proyectos
+        <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+      <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-xl border border-slate-700 hover:border-slate-500 bg-slate-900/60 hover:bg-slate-800 text-slate-200 font-medium transition-all duration-200" data-i18n="hero.cta.secondary">Contactar Directo</a>
+    </div>
+  </div>
+  <!-- Diagrama Técnico SVG Puro (El Nexo de 3 Pilares) -->
+  <div class="absolute bottom-8 right-8 w-[260px] sm:w-[320px] h-[110px] sm:h-[130px] hidden xl:block opacity-40 pointer-events-none">
+    <svg viewBox="0 0 700 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-full h-full">
+      <!-- Líneas interconectadas -->
+      <line x1="100" y1="70" x2="350" y2="70" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" class="animate-pulse-glow"/>
+      <line x1="350" y1="70" x2="600" y2="70" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" class="animate-pulse-glow"/>
+      <!-- Nodo 1: Control Financiero -->
+      <g transform="translate(100,70)">
+        <circle cx="0" cy="0" r="32" fill="#1e293b" stroke="#2563eb" stroke-width="2"/>
+        <path d="M-10 -8 L-2 0 L-10 8" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="0" y="24" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="500">Control</text>
+      </g>
+      <!-- Nodo 2: E-commerce -->
+      <g transform="translate(350,70)">
+        <rect x="-32" y="-24" width="64" height="48" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+        <path d="M-8 -4 L0 4 L8 -4" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="0" y="34" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="500">E-commerce</text>
+      </g>
+      <!-- Nodo 3: Desarrollo Web -->
+      <g transform="translate(600,70)">
+        <rect x="-32" y="-24" width="64" height="48" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+        <path d="M-10 -8 L-2 0 L-10 8 M-2 0 L2 0" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="0" y="34" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="500">Código</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="py-24 border-t border-slate-900 bg-slate-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Cabecera de Sección -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-sm tracking-wider uppercase text-sky-400 mb-3" data-i18n="about.eyebrow">Perfil Híbrido &amp; Resiliencia Operativa</p>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white" data-i18n="about.title">Visión Estratégica, Control Numérico y Ejecución Técnica</h2>
+    </div>
+    <!-- Grid Layout: Narrativa + Métricas -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Narrativa -->
+      <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+        <p data-i18n="about.p1">No solo construyo sitios web ultrarrápidos; entiendo de primera mano si un modelo de negocio o un e-commerce es financieramente sostenible. Mi formación como Licenciado en Contabilidad y Finanzas (Univ. de La Habana, 2014) se combina con más de una década auditando balances, parametrizando ERPs (Odoo) y optimizando márgenes mediante escandallos técnicos.</p>
+        <p data-i18n="about.p2">Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético (Perfil DISC C/D), capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos.</p>
+      </div>
+      <!-- Grid de Métricas -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+        <!-- Métrica 1 -->
+        <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800 text-center lg:text-left">
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono text-sky-400" data-i18n="about.stat1.num">+10</div>
+          <div class="text-sm text-slate-400 mt-1 font-mono" data-i18n="about.stat1.label">Años de Experiencia Acumulada</div>
+        </div>
+        <!-- Métrica 2 -->
+        <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800 text-center lg:text-left">
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono text-blue-400" data-i18n="about.stat2.num">+10.000</div>
+          <div class="text-sm text-slate-400 mt-1 font-mono" data-i18n="about.stat2.label">SKUs Auditados en Inventarios</div>
+        </div>
+        <!-- Métrica 3 -->
+        <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800 text-center lg:text-left">
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400" data-i18n="about.stat3.num">98-100</div>
+          <div class="text-sm text-slate-400 mt-1 font-mono" data-i18n="about.stat3.label">Google PageSpeed en Webs Estáticas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Áreas de Expertise -->
+    <section id="expertise" class="py-24 border-t border-slate-900 bg-slate-900/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Cabecera de Sección -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-sm tracking-wider uppercase text-sky-400 mb-3" data-i18n="services.eyebrow">Competencias Clave</p>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white" data-i18n="services.title">Tres Capas de Valor para Tu Empresa</h2>
+    </div>
+    <!-- Grid de 3 Tarjetas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Tarjeta 1: Finanzas Operativas -->
+      <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-blue-500/30 transition-all duration-300 group">
+        <div class="p-3 rounded-xl bg-blue-600/10 text-blue-400 border border-blue-500/20 w-fit mb-6">
+          <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-2.21 0-4.21.82-5.65 2.14A6.95 6.95 0 005 13.16v1.52A2.34 2.34 0 007.34 17h9.32A2.34 2.34 0 0019 14.68v-1.52c0-1.5-.82-2.84-2.35-3.82A6.95 6.95 0 0012 8z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10V7a4 4 0 018 0v3"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3" data-i18n="services.card1.title">Finanzas Operativas &amp; Control de Gestión</h3>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="services.card1.desc">Dirección contable integral, saneamiento de balances, gestión de tesorería (cash flow), liquidación corporativa y prevención de contingencias fiscales.</p>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card1.f1">Fichas de coste y escandallos multinivel (+50 referencias)</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card1.f2">Parametrización Odoo ERP (Contabilidad, RRHH, Almacén)</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card1.f3">Reorganización de costes por hora/máquina y pricing</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Tarjeta 2: Dirección Operativa -->
+      <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/30 transition-all duration-300 group">
+        <div class="p-3 rounded-xl bg-cyan-600/10 text-cyan-400 border border-cyan-500/20 w-fit mb-6">
+          <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V5a4 4 0 00-8 0v6"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 11v8a4 4 0 008 0V11"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3" data-i18n="services.card2.title">Dirección Operativa &amp; E-commerce</h3>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="services.card2.desc">Gestión end-to-end de negocios digitales y manufactura ligera: inventarios masivos, logística de pedidos, proveedores internacionales y preprensa.</p>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card2.f1">Gestión de catálogo e-commerce en WooCommerce (WordPress)</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card2.f2">Auditoría de stock masivo y régimen de consignación</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card2.f3">Diseño vectorial de producción (CorelDRAW) y troquelado</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Tarjeta 3: Desarrollo Frontend -->
+      <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-purple-500/30 transition-all duration-300 group">
+        <div class="p-3 rounded-xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 w-fit mb-6">
+          <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 3a2 2 0 014 0v2a2 2 0 01-4 0V3z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 21h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3" data-i18n="services.card3.title">Desarrollo Frontend &amp; Automatización</h3>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="services.card3.desc">Maquetación web de ultra-alto rendimiento (PageSpeed 98-100) en HTML5 semántico, Tailwind CSS y JavaScript puro, libre de mantenimiento complejo.</p>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card3.f1">Arquitectura de webs estáticas con motores Node.js custom</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card3.f2">Motores i18n nativos e interfaces adaptadas a 3G/4G</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.707 1.707a2 2 0 002.828 0L15 11"></path></svg>
+            <span data-i18n="services.card3.f3">Web Scraping comercial con Python e integración de IA</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Proyectos / Casos de Estudio -->
+    <section id="proyectos" class="py-24 border-t border-slate-900 bg-slate-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Cabecera de Sección -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-sm tracking-wider uppercase text-sky-400 mb-3" data-i18n="projects.eyebrow">Portafolio Seleccionado</p>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white" data-i18n="projects.title">Casos Reales: De los Números al Código</h2>
+    </div>
+    <!-- Grid de Proyectos -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Proyecto 1: Fabrikios -->
+      <div class="group relative flex flex-col p-8 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-blue-500/30 transition-all duration-300 overflow-hidden">
+        <div class="absolute -top-6 -right-6 w-20 h-20 opacity-10 group-hover:opacity-15 transition-opacity">
+          <!-- Mockup SVG: Tienda e-commerce -->
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="10" width="50" height="35" rx="3" fill="#1e293b" stroke="#2563eb" stroke-width="1.5"></rect>
+            <rect x="60" y="10" width="35" height="8" rx="1.5" fill="#334155"></rect>
+            <rect x="60" y="24" width="35" height="6" rx="1.5" fill="#475569"></rect>
+            <rect x="60" y="36" width="35" height="8" rx="1.5" fill="#475569"></rect>
+            <circle cx="20" cy="60" r="12" fill="#06b6d4"></circle>
+            <rect x="40" y="50" width="50" height="26" rx="2" fill="#334155"></rect>
+            <rect x="45" y="56" width="12" height="4" rx="1" fill="#94a3b8"></rect>
+            <rect x="45" y="62" width="18" height="4" rx="1" fill="#94a3b8"></rect>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-1" data-i18n="projects.p1.title">Fabrikios — Producciones Gráficas</h3>
+        <p class="text-xs font-mono text-sky-400 mb-4" data-i18n="projects.p1.role">Co-Fundador &amp; E-commerce Operations Manager</p>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed flex-grow" data-i18n="projects.p1.desc">Micro-pyme de papelería personalizada y producción gráfica B2B/B2C. Gestión integral de operaciones, backend WooCommerce (WordPress) con plugin propio de snippets PHP/CSS, SEO on-page y captación orgánica multicanal (2.000-4.000 interacciones/mes). Despacho de 50-60 pedidos/mes en temporada alta canalizados mediante atención personalizada (WhatsApp/redes) por limitaciones de infraestructura bancaria local.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p1.tag1">WooCommerce</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p1.tag2">Escandallos &amp; Pricing</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p1.tag3">SEO / AIDA</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p1.tag4">CorelDRAW Preprensa</span>
+        </div>
+      </div>
+      <!-- Proyecto 2: Trazio Studio -->
+      <div class="group relative flex flex-col p-8 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-cyan-500/30 transition-all duration-300 overflow-hidden">
+        <div class="absolute -top-6 -right-6 w-20 h-20 opacity-10 group-hover:opacity-15 transition-opacity">
+          <!-- Mockup SVG: Terminal Node.js -->
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="15" width="55" height="40" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"></rect>
+            <rect x="70" y="15" width="20" height="8" rx="2" fill="#06b6d4"></rect>
+            <rect x="70" y="28" width="20" height="4" rx="1" fill="#38bdf8"></rect>
+            <rect x="70" y="37" width="14" height="4" rx="1" fill="#38bdf8"></rect>
+            <rect x="70" y="46" width="18" height="4" rx="1" fill="#475569"></rect>
+            <rect x="70" y="54" width="20" height="6" rx="1" fill="#475569"></rect>
+            <circle cx="28" cy="55" r="8" fill="#2563eb"></circle>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-1" data-i18n="projects.p2.title">Trazio Studio — Desarrollo Web Estático</h3>
+        <p class="text-xs font-mono text-sky-400 mb-4" data-i18n="projects.p2.role">Lead Web Architect &amp; Creador</p>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed flex-grow" data-i18n="projects.p2.desc">Estudio de desarrollo web enfocado en el máximo rendimiento (Google PageSpeed 98-100). Implementación de arquitectura estática basada en HTML5 semántico, Tailwind CSS CLI, Vanilla JS y script Node.js custom (compilar.js) para inyección modular de componentes, motor i18n bilingüe nativo sin librerías externas y cero coste de servidor.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p2.tag1">HTML5 / Tailwind CLI</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p2.tag2">Vanilla JS (ES6+)</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p2.tag3">Node.js Compilador</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p2.tag4">PageSpeed 98-100</span>
+        </div>
+      </div>
+      <!-- Proyecto 3: Quota S.R.L. -->
+      <div class="group relative flex flex-col p-8 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-purple-500/30 transition-all duration-300 overflow-hidden">
+        <div class="absolute -top-6 -right-6 w-20 h-20 opacity-10 group-hover:opacity-15 transition-opacity">
+          <!-- Mockup SVG: ERP Dashboard -->
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="12" y="18" width="46" height="8" rx="2" fill="#8b5cf6"></rect>
+            <rect x="12" y="32" width="46" height="30" rx="4" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"></rect>
+            <rect x="64" y="32" width="24" height="7" rx="1.5" fill="#475569"></rect>
+            <rect x="64" y="42" width="24" height="7" rx="1.5" fill="#475569"></rect>
+            <rect x="64" y="52" width="24" height="7" rx="1.5" fill="#475569"></rect>
+            <rect x="64" y="62" width="20" height="6" rx="1.5" fill="#475569"></rect>
+            <rect x="64" y="72" width="24" height="7" rx="1.5" fill="#475569"></rect>
+            <circle cx="26" cy="50" r="10" fill="#2563eb" opacity="0.3"></circle>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-1" data-i18n="projects.p3.title">Quota S.R.L. — Parametrización Odoo ERP</h3>
+        <p class="text-xs font-mono text-sky-400 mb-4" data-i18n="projects.p3.role">Director Financiero y de Operaciones</p>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed flex-grow" data-i18n="projects.p3.desc">Configuración e implantación completa de Odoo ERP para Pyme de 12 a 14 colaboradores: módulos de Contabilidad, Almacén, Consignaciones Internacionales, RRHH y Cajas. Creación de puentes de integración entre exportaciones Odoo y modelos dinámicos en Excel para la emisión de Estados Financieros oficiales ante organismos tributarios.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p3.tag1">Odoo ERP</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p3.tag2">Tesorería / Cash Flow</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p3.tag3">Fichas de Importación</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800/60 text-slate-300" data-i18n="projects.p3.tag4">Modelos Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Trayectoria Cronológica -->
+    <section id="trayectoria" class="py-24 border-t border-slate-900 bg-slate-900/40">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Cabecera de Sección -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-sm tracking-wider uppercase text-sky-400 mb-3" data-i18n="timeline.eyebrow">Historial Profesional</p>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white" data-i18n="timeline.title">+10 Años de Experiencia Continuada</h2>
+    </div>
+    <!-- Línea de Tiempo Vertical -->
+    <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+      <!-- Hito 1: Fabrikios (Actual) -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job1.date">Abr 2024 – Presente</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job1.role">Co-Fundador &amp; E-commerce Operations Manager</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job1.company">Fabrikios — Producciones Gráficas</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job1.desc">Dirección operativa, optimización de catálogo, control de costes unitarios, diseño vectorial en CorelDRAW y administración técnica de tienda online en WooCommerce.</p>
+      </div>
+      <!-- Hito 2: Quota S.R.L. -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job2.date">Ene 2022 – May 2024</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job2.role">Director Financiero y de Operaciones (Socio Fundador)</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job2.company">Quota S.R.L.</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job2.desc">Liderazgo contable y administrativo para 12-14 colaboradores. Parametrización integral de Odoo ERP, diseño de fichas de coste de importación y gestión de tesorería.</p>
+      </div>
+      <!-- Hito 3: Avanz (Proyecto paralelo) -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-cyan-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job3.date">May 2022 – Nov 2023</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job3.role">Contable Principal y Gestor de Nóminas (Proyecto paralelo)</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job3.company">Grupo Creativo Avanz</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job3.desc">Auditoría contable, reconstrucción de registros históricos en Excel, reestructuración de pricing por hora/máquina y gestión de nóminas para 15 trabajadores.</p>
+      </div>
+      <!-- Hito 4: Galardi (Consultoría externa) -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-cyan-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job4.date">Oct 2021 – Abr 2024</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job4.role">Controlador Financiero / Controller (Consultoría externa)</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job4.company">CNA Cooperativa J.M. Galardi</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job4.desc">Control de costes por proyecto de ejecución, liquidación corporativa legal de la sociedad, elaboración de modelo de reparto patrimonial notariado y tasación de activos fijos.</p>
+      </div>
+      <!-- Hito 5: GESIN -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job5.date">Ago 2016 – Ene 2022</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job5.role">Consultor Contable, Financiero y de Inventarios</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job5.company">GESIN — Gestión de Servicios Integrales</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job5.desc">Auditoría de inventarios masivos (+10.000 SKUs acumulados), saneamiento de balances de submayores, modelos relacionales en Excel y regularización fiscal de mermas.</p>
+      </div>
+      <!-- Hito 6: As Café -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job6.date">Abr 2019 – Ago 2019</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job6.role">Analista Operativo de Costes e Inventarios (Proyecto puntual)</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job6.company">Restaurante As Café</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job6.desc">Diseño del sistema de costes, confección de +50 escandallos técnicos (gastronomía/coctelería), parametrización de ERP Axispos y protocolos de control de stock.</p>
+      </div>
+      <!-- Hito 7: Universidad de La Habana -->
+      <div class="relative">
+        <div class="absolute -left-4 sm:-left-6 top-1.5 w-4 h-4 rounded-full bg-violet-500 border-4 border-slate-950"></div>
+        <div class="text-sm font-mono text-sky-400 mb-2" data-i18n="timeline.job7.date">Sep 2014 – Jul 2016</div>
+        <h3 class="text-lg font-bold text-white mb-1" data-i18n="timeline.job7.role">Especialista de Finanzas Públicas</h3>
+        <p class="font-mono text-sm text-slate-400 mb-2" data-i18n="timeline.job7.company">Universidad de La Habana — Dirección de Economía</p>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="timeline.job7.desc">Fiscalización presupuestaria, control de tesorería y supervisión de inventarios de dependencias universitarias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Pie de Página & Contacto -->
+  <footer class="border-t border-slate-900 bg-slate-950 pt-20 pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Bloque Directo de Contacto -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-sm tracking-wider uppercase text-sky-400 mb-3" data-i18n="contact.eyebrow">¿Hablamos de Números y Código?</p>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-4" data-i18n="contact.title">Listo para Aportar Solvencia a Tu Proyecto</h2>
+      <p class="text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="contact.subtitle">Con residencia legal y ciudadanía española desde el primer día, busco incorporarme a PYMEs o agencias que valoren la precisión, el control de costes y la eficiencia tecnológica.</p>
+    </div>
+    <!-- Grid de Canales Directos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <!-- Email -->
+      <a href="mailto:dalmeida.cu@gmail.com" class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-blue-500/40 transition-all duration-300 block">
+        <svg class="w-6 h-6 text-sky-400 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l9 6l9-6M5 6h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"></path>
+        </svg>
+        <div class="text-xs text-slate-400 font-mono" data-i18n="contact.email.label">Correo Profesional</div>
+        <div class="text-sm font-semibold text-slate-200 mt-1 break-all">dalmeida.cu@gmail.com</div>
+      </a>
+      <!-- Teléfono -->
+      <a href="tel:+5353200426" class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-blue-500/40 transition-all duration-300 block">
+        <svg class="w-6 h-6 text-sky-400 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 6h18v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12V5a4 4 0 018 0v7"></path>
+        </svg>
+        <div class="text-xs text-slate-400 font-mono" data-i18n="contact.phone.label">Teléfono Directo</div>
+        <div class="text-sm font-semibold text-slate-200 mt-1">+53 53200426</div>
+      </a>
+      <!-- Ubicación -->
+      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50">
+        <svg class="w-6 h-6 text-sky-400 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8a4 4 0 100 8a4 4 0 000-8zM12 2C8.69 2 6 4.69 6 8c0 4 6 10 6 10s6-6 6-10c0-3.31-2.69-6-6-6z"></path>
+        </svg>
+        <div class="text-xs text-slate-400 font-mono" data-i18n="contact.location.label">Ubicación / Traslado</div>
+        <div class="text-sm font-semibold text-slate-200 mt-1" data-i18n="contact.location.value">La Habana, Cuba ➔ España (~2027)</div>
+      </div>
+      <!-- Redes Profesionales -->
+      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col space-y-4">
+        <svg class="w-6 h-6 text-sky-400 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.16 10.737c0 .402l-.01.021a.768.768 0 00.677 1.324 7.02 7.02 0 01-1.83.964l-.01-.02a7.018 7.018 0 01-1.088 2.953c-.106.15-.217.294-.332.43a.75.75 0 01-1.285-.726 9.39 9.39 0 01-.832-2.754.746.746 0 01.86-5.72c.352.065.688.174 1 .322.29-.557.611-1.083.966-1.58l.63 1.698zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2z"></path>
+        </svg>
+        <a href="https://linkedin.com/in/dalmeida" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-sky-400 transition-colors flex items-center gap-2" data-i18n="contact.linkedin.label">
+          LinkedIn
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H8a2 2 0 00-2 2v8a2 2 0 002 2h2m5-8h-.5a1.5 1.5 0 00-1.5 1.5V16a1.5 1.5 0 003 0v-3.5A1.5 1.5 0 0015 8z"></path>
+          </svg>
+        </a>
+        <a href="https://github.com/dalmeida90" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-sky-400 transition-colors flex items-center gap-2" data-i18n="contact.github.label">
+          GitHub
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.69-.24.69-.53 0-.26-.01-1.12-.01-2-2.81.6-3.4-1.34-3.64-1.64-.12-.3-.23-.37-.38-.46-0.13-.22-.01-.42.01-.45.01-.15.02.02.02.03.01.25.01.25.01.25 0 .22.01.25 0 .25-.01.15-.03.15-.04-.02-.04-.16.02-.18.02-.21-.02-.03-.03-.04-.06-.04-0.04 0-.06.02-.06.06 0 .08-.04.07-.12.05-0.02.01.02.05.02.12.01 0 .01 0 .02 0 .03.02.41.26.73.58 0.44.03-.01.07-.02.11-.01.13 0.01.26 0.01 0.23 0.34.02.56.26.75.02.15.12.5 0.12.96 0 0 .2.05.6.1 0 .87 0 1.2-.14 1.56.88 0 1.62.88 1.78 1.56.02.17.08.34.16.5-1.28 0-2.47 0-3.65 0v4.47c4.44-1.29 7.54-5.12 7.54-9.97 0-5.52-4.48-10-10-10z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <!-- Barra Inferior de Cierre -->
+    <div class="pt-8 mt-12 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+      <p data-i18n="footer.rights">© {year} David Almeida Fernández. Todos los derechos reservados.</p>
+      <p class="font-mono">HTML5 Semántico · Tailwind CSS CLI · Vanilla JS (PageSpeed 98-100)</p>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Scripts Globales e i18n -->
+  <script src="./assets/js/i18n-data.js"></script>
+  <script src="./assets/js/i18n-core.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

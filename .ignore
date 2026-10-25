@@ -1,0 +1,5 @@
+node_modules/
+web/assets/css/output.css
+**/package-lock.json
+_archivo/
+web/dist/

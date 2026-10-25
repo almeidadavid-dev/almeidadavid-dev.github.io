@@ -1,0 +1,13 @@
+{
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/_archivo": true,
+    "**/package-lock.json": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/_archivo": true,
+    "**/package-lock.json": true,
+    "**/dist": true
+  }
+}
