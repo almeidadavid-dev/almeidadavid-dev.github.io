@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="ceniza">
+<head>
+  <!-- @@include(componentes/head-base.html) -->
+</head>
+<body>
+  
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VF5DD7T"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="marco" aria-hidden="true"></div>
+  <div class="zv" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zh" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="token" aria-hidden="true"></div>
+
+  <!-- Navegación Principal / Barra -->
+  <!-- @@include(componentes/navbar.html) -->
+
+  <main class="plano">
+    <div class="riel"><b></b></div>
+    <div class="col">
+      <!-- Hero / Portada -->
+      <!-- @@include(componentes/hero.html) -->
+
+      <!-- Sobre Mí -->
+      <!-- @@include(componentes/about.html) -->
+
+      <!-- Áreas de Expertise -->
+      <!-- @@include(componentes/services.html) -->
+
+      <!-- Proyectos / Casos de Estudio -->
+      <!-- @@include(componentes/projects.html) -->
+
+      <!-- Trayectoria Cronológica -->
+      <!-- @@include(componentes/timeline.html) -->
+
+      <!-- Pie de Página & Contacto -->
+      <!-- @@include(componentes/footer.html) -->
+    </div>
+    <aside class="panel" aria-label="Estaciones">
+      <div class="lente lente-panel font-mono text-xs">
+        <span class="text-tenue mb-1" data-i18n="ui.lente.label">Ver como:</span>
+        <button type="button" data-lente-btn="todo" aria-pressed="true" data-i18n="ui.lente.todo">Todo</button>
+        <button type="button" data-lente-btn="contable" aria-pressed="false" data-i18n="ui.lente.contable">Contable</button>
+        <button type="button" data-lente-btn="operaciones" aria-pressed="false" data-i18n="ui.lente.operaciones">Operaciones y e-commerce</button>
+        <button type="button" data-lente-btn="frontend" aria-pressed="false" data-i18n="ui.lente.frontend">Frontend y automatización</button>
+      </div>
+      <ol></ol>
+      <p id="fuente"></p>
+    </aside>
+  </main>
+
+  <!-- Scripts Globales e i18n -->
+  <script src="./assets/js/i18n-data.js"></script>
+  <script src="./assets/js/i18n-core.js"></script>
+  <script src="./assets/js/pedido.js" defer></script>
+  <script src="./assets/js/lente.js" defer></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

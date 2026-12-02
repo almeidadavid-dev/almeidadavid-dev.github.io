@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://almeidadavid-dev.github.io/sitemap.xml
