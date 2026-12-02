@@ -1,0 +1,239 @@
+{
+  "head": {
+    "title": "David Almeida | Finanzas, Operaciones & Frontend"
+  },
+  "brand": {
+    "name": "David Almeida",
+    "role": "Controller, Operaciones & Frontend"
+  },
+  "nav": {
+    "about": "Sobre Mí",
+    "services": "Áreas de Expertise",
+    "projects": "Proyectos",
+    "timeline": "Trayectoria",
+    "contact": "Contacto"
+  },
+  "btn": {
+    "cv": "Descargar CV",
+    "contact": {
+      "main": "Contactar",
+      "footer": "Contactar Directo"
+    }
+  },
+  "hero": {
+    "eyebrow": "Finanzas Operativas & Desarrollo Frontend",
+    "title": "El puente entre el control financiero y el código",
+    "description": "Licenciado en Contabilidad y Finanzas con +10 años de experiencia uniendo dirección contable, optimización de costes (pricing/escandallos), gestión de e-commerce y desarrollo web estático orientado al ROI.",
+    "cta": {
+      "primary": "Ver Proyectos",
+      "secondary": "Contactar Directo"
+    },
+    "badge": "Disponible para proyectos remotos internacionales"
+  },
+  "about": {
+    "eyebrow": "Perfil Híbrido & Resiliencia Operativa",
+    "title": "Visión Estratégica, Control Numérico y Ejecución Técnica",
+    "p1": "No solo construyo sitios web ultrarrápidos; entiendo de primera mano si un modelo de negocio o un e-commerce es financieramente sostenible. Mi formación como Licenciado en Contabilidad y Finanzas (Univ. de La Habana, 2014) se combina con más de una década auditando balances, parametrizando ERPs (Odoo) y optimizando márgenes mediante escandallos técnicos.",
+    "p2": "Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético, capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos. Actualmente desarrollo Trazio Studio (webs estáticas en producción) y dirijo el desarrollo técnico y la gestión editorial del Blog Almeida Arte (Astro 5 + content collections), un proyecto conjunto con mi padre — tasador de arte con más de 40 años de experiencia — donde gestiono la publicación, el calendario de contenidos y la estrategia digital completa.",
+    "stat1": {
+      "num": "+10",
+      "label": "Años de Experiencia Acumulada"
+    },
+    "stat2": {
+      "num": "+10.000",
+      "label": "SKUs Auditados en Inventarios"
+    },
+    "stat3": {
+      "num": "+12",
+      "label": "Proyectos B2B (GESIN)"
+    }
+  },
+  "services": {
+    "eyebrow": "Competencias Clave",
+    "title": "Tres Capas de Valor para Tu Empresa",
+    "card1": {
+      "title": "Finanzas Operativas & Control de Gestión",
+      "desc": "Dirección contable integral, saneamiento de balances, gestión de tesorería (cash flow), liquidación corporativa y prevención de contingencias fiscales.",
+      "f1": "Fichas de coste y escandallos multinivel (+50 referencias)",
+      "f2": "Parametrización Odoo ERP (Contabilidad, RRHH, Almacén)",
+      "f3": "Reorganización de costes por hora/máquina y pricing"
+    },
+    "card2": {
+      "title": "Dirección Operativa & E-commerce",
+      "desc": "Gestión end-to-end de negocios digitales y manufactura ligera: inventarios masivos, logística de pedidos, proveedores internacionales y preprensa.",
+      "f1": "Gestión de catálogo e-commerce en WooCommerce (WordPress)",
+      "f2": "Auditoría de stock masivo y régimen de consignación",
+      "f3": "Diseño vectorial de producción (CorelDRAW) y troquelado"
+    },
+    "card3": {
+      "title": "Desarrollo Frontend & Automatización",
+      "desc": "Maquetación web optimizada al máximo en HTML5 semántico, Tailwind CSS y JavaScript puro, libre de mantenimiento complejo.",
+      "f1": "Arquitectura de webs estáticas con motores Node.js custom",
+      "f2": "Motores i18n nativos e interfaces adaptadas a 3G/4G",
+      "f3": "Automatización con scripts propios e integración de IA",
+      "f4": "Gestión editorial de contenidos (calendario, publicación, email marketing)"
+    }
+  },
+  "projects": {
+    "eyebrow": "Portafolio Seleccionado",
+    "title": "Casos Reales: De los Números al Código",
+    "p1": {
+      "title": "Fabrikios — Producciones Gráficas",
+      "role": "Co-Fundador & E-commerce Operations Manager",
+      "desc": "Micro-pyme de papelería personalizada y producción gráfica B2B/B2C. Gestión integral de operaciones, backend WooCommerce (WordPress) con plugin propio de snippets PHP/CSS, SEO on-page y captación orgánica multicanal (2.000-4.000 interacciones/mes). Despacho de 50-60 pedidos/mes en temporada alta canalizados mediante atención personalizada (WhatsApp/redes) por limitaciones de infraestructura bancaria local.",
+      "tag1": "WooCommerce",
+      "tag2": "Escandallos & Pricing",
+      "tag3": "SEO / AIDA",
+      "tag4": "CorelDRAW Preprensa"
+    },
+    "p2": {
+      "title": "Trazio Studio — Desarrollo Web Estático",
+      "role": "Lead Web Architect & Creador",
+      "desc": "Estudio de desarrollo web enfocado en el máximo rendimiento y la velocidad de carga. Implementación de arquitectura estática basada en HTML5 semántico, Tailwind CSS CLI, Vanilla JS y script Node.js custom (compilar.js) para inyección modular de componentes, motor i18n bilingüe nativo sin librerías externas y cero coste de servidor.",
+      "tag1": "HTML5 / Tailwind CLI",
+      "tag2": "Vanilla JS (ES6+)",
+      "tag3": "Node.js Compilador",
+      "tag4": "Arquitectura Estática"
+    },
+    "p3": {
+      "title": "Quota S.R.L. — Parametrización Odoo ERP",
+      "role": "Director Financiero y de Operaciones",
+      "desc": "Configuración e implantación completa de Odoo ERP para Pyme de 12 a 14 colaboradores: módulos de Contabilidad, Almacén, Consignaciones Internacionales, RRHH y Cajas. Creación de puentes de integración entre exportaciones Odoo y modelos dinámicos en Excel para la emisión de Estados Financieros oficiales ante organismos tributarios.",
+      "tag1": "Odoo ERP",
+      "tag2": "Tesorería / Cash Flow",
+      "tag3": "Fichas de Importación",
+      "tag4": "Modelos Excel"
+    },
+    "p4": {
+      "title": "GESIN — 5+ Años como Socio en Auditoría y Balances",
+      "role": "Consultor Contable, Financiero y de Inventarios (Socio)",
+      "desc": "Más de 5 años y medio como socio en cooperativa de servicios B2B. Inicio con inventarios físicos masivos (+10.000 SKUs acumulados, +7.000 en proyecto inicial de suministros hospitalarios), evolucionando a depuración de cuentas, saldos y balances, modelos relacionales en Excel e informes financieros para revisión de impuestos ante organismos fiscales. Ejecución de +12 proyectos B2B para corporaciones y empresas públicas.",
+      "tag1": "+10.000 SKUs",
+      "tag2": "Depuración de balances",
+      "tag3": "Informes fiscales",
+      "tag4": "+12 proyectos B2B"
+    },
+    "p5": {
+      "title": "As Café & Avanz — Costes, Nóminas y Control de Caja",
+      "role": "Analista de Costes y Contable Principal",
+      "desc": "Diseño del sistema de costes con +50 escandallos técnicos y ERP Axispos en restaurante gourmet (As Café). En taller de artes gráficas (Avanz): reconstrucción de registros contables, escandallos por hora/máquina, control de caja fuerte y liquidación de nóminas para 15 trabajadores. Experiencias operativas de menor calado pero con aplicación directa de control de costes y tesorería.",
+      "tag1": "Escandallos +50",
+      "tag2": "Nóminas 15",
+      "tag3": "Control de caja",
+      "tag4": "Axispos ERP"
+    },
+    "p6": {
+      "title": "Blog Almeida Arte — Editorial Técnico",
+      "role": "Arquitecto Técnico & Gestor de Contenidos",
+      "desc": "Proyecto editorial profesional conjunto con tasador de arte de 40+ años, publicado en blog.almeidaarte.com. Desarrollado en Astro 5 con content collections tipadas (TypeScript), taxonomía avanzada (5 secciones, 40+ artículos con pipeline de estados) y gestión operativa completa: calendario editorial, publicación, email marketing y edición multimedia asistida por IA. RSS/sitemap automático.",
+      "tag1": "Astro 5",
+      "tag2": "Content Collections",
+      "tag3": "TypeScript",
+      "tag4": "Gestión Editorial"
+    }
+  },
+  "timeline": {
+    "eyebrow": "Historial Profesional",
+    "title": "+10 Años de Experiencia Continuada",
+    "job1": {
+      "date": "Abr 2024 – Presente",
+      "role": "Co-Fundador & E-commerce Operations Manager",
+      "company": "Fabrikios — Producciones Gráficas",
+      "desc": "Dirección operativa, optimización de catálogo, control de costes unitarios, diseño vectorial en CorelDRAW y administración técnica de tienda online en WooCommerce."
+    },
+    "job2": {
+      "date": "Ene 2022 – May 2024",
+      "role": "Director Financiero y de Operaciones (Socio Fundador)",
+      "company": "Quota S.R.L.",
+      "desc": "Liderazgo contable y administrativo para 12-14 colaboradores. Parametrización integral de Odoo ERP, diseño de fichas de coste de importación y gestión de tesorería."
+    },
+    "job3": {
+      "date": "May 2022 – Nov 2023",
+      "role": "Contable Principal y Gestor de Nóminas (Proyecto paralelo)",
+      "company": "Grupo Creativo Avanz",
+      "desc": "Auditoría contable, reconstrucción de registros históricos en Excel, reestructuración de pricing por hora/máquina y gestión de nóminas para 15 trabajadores."
+    },
+    "job4": {
+      "date": "Oct 2021 – Abr 2024",
+      "role": "Controlador Financiero / Controller (Socio de la cooperativa)",
+      "company": "CNA Cooperativa J.M. Galardi",
+      "desc": "Contador Financiero de la cooperativa: llevanza integral de contabilidad, tesorería, costes por procesos/proyecto y nómina. Diseño y ejecución del procedimiento completo de liquidación, disolución y cierre legal ante administración tributaria, con modelo de reparto patrimonial notariado y tasación de activos fijos."
+    },
+    "job5": {
+      "date": "Ago 2016 – Ene 2022",
+      "role": "Consultor Contable, Financiero y de Inventarios (Socio)",
+      "company": "GESIN — Gestión de Servicios Integrables",
+      "desc": "Auditoría de inventarios masivos (+10.000 SKUs acumulados), saneamiento de balances de submayores, modelos relacionales en Excel y regularización fiscal de mermas."
+    },
+    "job6": {
+      "date": "Abr 2019 – Ago 2019",
+      "role": "Analista Operativo de Costes e Inventarios (Proyecto puntual)",
+      "company": "Restaurante As Café",
+      "desc": "Diseño del sistema de costes, confección de +50 escandallos técnicos (gastronomía/coctelería), parametrización de ERP Axispos y protocolos de control de stock."
+    },
+    "job7": {
+      "date": "Sep 2014 – Jul 2016",
+      "role": "Especialista de Finanzas Públicas",
+      "company": "Universidad de La Habana — Dirección de Economía",
+      "desc": "Fiscalización presupuestaria, control de tesorería y supervisión de inventarios de dependencias universitarias."
+    }
+  },
+  "contact": {
+    "eyebrow": "¿Hablamos de Números y Código?",
+    "title": "Listo para Aportar Solvencia a Tu Proyecto",
+    "subtitle": "Busco incorporarme a PYMEs o agencias que valoren la precisión, el control de costes y la eficiencia tecnológica.",
+    "availability": "Disponibilidad de incorporación inmediata para proyectos y colaboración a distancia.",
+    "email": { "label": "Correo Profesional" },
+    "phone": { "label": "Teléfono Directo" },
+    "location": {
+      "label": "Ubicación / Traslado",
+      "value": "La Habana, Cuba"
+    },
+    "github": { "label": "GitHub ↗" },
+    "linkedin": { "label": "LinkedIn ↗" }
+  },
+  "footer": {
+    "rights": "© {year} David Almeida Fernández. Todos los derechos reservados.",
+    "credits": "Identidad \"Del pedido al asiento\" · HTML5 / Tailwind CLI / Vanilla JS"
+  },
+  "ui": {
+    "links": "Enlaces",
+    "cv": {
+      "contable": { "title": "CV Contable / Financiero", "desc": "Tesorería, ERP, Balances, Escandallos" },
+      "hibrido": { "title": "CV Híbrido / Operaciones", "desc": "Dirección Pyme, E-commerce, Logística" },
+      "creativo": { "title": "CV Creativo / Frontend", "desc": "HTML5, Tailwind, Optimización Web" },
+      "variant_1": "Variante 1: Finanzas & Controller",
+      "variant_2": "Variante 2: Operaciones & E-commerce",
+      "variant_3": "Variante 3: Frontend & Web"
+    },
+    "order_prefix": "Pedido 0001:",
+    "traceability": {
+      "label": "Trazabilidad",
+      "action": "Activar Trazabilidad"
+    },
+    "theme": "Ceniza / Plano",
+    "source": "Fuente:",
+    "recibido": "recibido",
+    "perfilado": "perfilado",
+    "costeado": "costeado",
+    "automatizado": "automatizado",
+    "contabilizado": "contabilizado",
+    "entregado": "entregado",
+    "panel": {
+      "inicio": "Inicio",
+      "perfil": "Perfil",
+      "expertise": "Expertise",
+      "proyectos": "Proyectos",
+      "trayectoria": "Trayectoria",
+      "contacto": "Contacto"
+    },
+    "entrada": "Entrada",
+    "lente": {
+      "label": "Ver como:",
+      "todo": "Todo",
+      "contable": "Contable",
+      "operaciones": "Operaciones y e-commerce",
+      "frontend": "Frontend y automatización"
+    }
+  }
+}

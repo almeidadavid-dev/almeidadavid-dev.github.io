@@ -1,0 +1,30 @@
+{
+  "name": "portafolio-web-david",
+  "version": "1.0.0",
+  "description": "Portafolio web estático de alto rendimiento (HTML5 + Tailwind CLI + Vanilla JS)",
+  "main": "compilar.js",
+  "private": true,
+  "scripts": {
+    "build:html": "node compilar.js",
+    "build:css": "tailwindcss -i ./input.css -o ./dist/assets/css/output.css --minify",
+    "build:cv": "node ../scripts/generar-cv.js",
+    "validate": "node validar-html.js",
+    "build": "npm run build:html && npm run build:css && npm run validate",
+    "build:prod": "node compilar.js --prod && npm run build:css && node validar-html.js --prod && node ../scripts/qa-check.js --prod",
+    "serve": "python -m http.server 8080 --directory dist",
+    "dev": "npm run build"
+  },
+  "keywords": [
+    "portfolio",
+    "tailwind",
+    "vanilla-js",
+    "static-site"
+  ],
+  "author": "David Almeida Fernández",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

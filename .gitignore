@@ -1,0 +1,12 @@
+# Dependencias
+node_modules/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Carpetas internas no publicadas
+_archivo/
+_diseno/
+deploy-pages/

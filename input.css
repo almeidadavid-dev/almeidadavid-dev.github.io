@@ -1,0 +1,6 @@
+@import "./assets/css/styles.css";
+@import "./assets/css/animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
