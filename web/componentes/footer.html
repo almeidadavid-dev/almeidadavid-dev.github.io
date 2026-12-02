@@ -1,46 +1,50 @@
-<section class="st" id="contacto" data-est="entregado" data-cod="E-05" data-nombre="Contacto">
+<section class="st" id="contacto" data-est="entregado" data-est-key="ui.entregado" data-cod="E-05" data-nombre="Contacto" data-nombre-key="ui.panel.contacto">
   <i class="nodo f-pildora"></i>
-  <p class="tag"><span data-i18n="contact.eyebrow">¿Hablamos de Números y Código?</span></p>
-  <h2 data-i18n="contact.title">Listo para Aportar Solvencia a Tu Proyecto</h2>
-  <p class="sub text-sm mb-6" data-i18n="contact.subtitle">Con residencia legal y ciudadanía española desde el primer día, busco incorporarme a PYMEs o agencias que valoren la precisión, el control de costes y la eficiencia tecnológica.</p>
+  <p class="tag"><span data-i18n="contact.eyebrow"></span></p>
+  <h2 data-i18n="contact.title"></h2>
+  <p class="sub text-sm mb-2" data-i18n="contact.subtitle"></p>
+  <p class="sub text-xs text-tenue mb-6" data-i18n="contact.availability"></p>
   
   <dl class="cajetin">
     <div>
-      <dt data-i18n="contact.email.label">Correo Profesional</dt>
-      <dd><a href="mailto:dalmeida.cu@gmail.com" class="hover:text-senal">dalmeida.cu@gmail.com</a></dd>
+      <dt data-i18n="contact.email.label"></dt>
+      <dd><a href="mailto:dalmeida.cu@gmail.com" class="underline decoration-senal decoration-2 underline-offset-4">dalmeida.cu@gmail.com</a></dd>
     </div>
     <div class="ancho">
-      <dt data-i18n="contact.location.label">Ubicación / Traslado</dt>
-      <dd data-i18n="contact.location.value">La Habana, Cuba ➔ España (~2027)</dd>
+      <dt data-i18n="contact.location.label"></dt>
+      <dd data-i18n="contact.location.value"></dd>
     </div>
-    <div class="ancho flex gap-4">
-      <a href="https://linkedin.com/in/dalmeida" target="_blank" rel="noopener noreferrer" class="text-xs font-num text-senal hover:underline" data-i18n="contact.linkedin.label">LinkedIn ↗</a>
-      <a href="https://github.com/dalmeida90" target="_blank" rel="noopener noreferrer" class="text-xs font-num text-senal hover:underline" data-i18n="contact.github.label">GitHub ↗</a>
+    <div class="ancho">
+      <dt data-i18n="ui.links"></dt>
+      <dd class="flex gap-4">
+        <a href="https://linkedin.com/in/dalmeida" target="_blank" rel="noopener noreferrer" class="underline decoration-senal decoration-2 underline-offset-4" data-i18n="contact.linkedin.label"></a>
+        <a href="https://github.com/dalmeida90" target="_blank" rel="noopener noreferrer" class="underline decoration-senal decoration-2 underline-offset-4" data-i18n="contact.github.label"></a>
+      </dd>
     </div>
   </dl>
 
   <!-- Enlaces a variantes de CV como celdas -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-    <a href="./cv/variants/cv_contable_v2.md" target="_blank" rel="noopener noreferrer" class="celda text-xs font-num text-texto hover:text-senal block">
-      <span class="block font-bold mb-1" data-i18n="ui.cv.contable.title">CV Contable / Financiero</span>
-      <span class="sub" data-i18n="ui.cv.contable.desc">Tesorería, ERP, Balances, Escandallos</span>
+<a href="./cv/cv_contable_final.pdf" download data-cv="contable" class="celda text-xs font-num text-texto hover:text-senal block">
+      <span class="block font-bold mb-1" data-i18n="ui.cv.contable.title"></span>
+      <span class="sub" data-i18n="ui.cv.contable.desc"></span>
     </a>
-    <a href="./cv/variants/cv_hibrido_v2.md" target="_blank" rel="noopener noreferrer" class="celda text-xs font-num text-texto hover:text-senal block">
-      <span class="block font-bold mb-1" data-i18n="ui.cv.hibrido.title">CV Híbrido / Operaciones</span>
-      <span class="sub" data-i18n="ui.cv.hibrido.desc">Dirección Pyme, E-commerce, Logística</span>
+    <a href="./cv/cv_hibrido_final.pdf" download data-cv="hibrido" class="celda text-xs font-num text-texto hover:text-senal block">
+      <span class="block font-bold mb-1" data-i18n="ui.cv.hibrido.title"></span>
+      <span class="sub" data-i18n="ui.cv.hibrido.desc"></span>
     </a>
-    <a href="./cv/variants/cv_creativo_v2.md" target="_blank" rel="noopener noreferrer" class="celda text-xs font-num text-texto hover:text-senal block">
-      <span class="block font-bold mb-1" data-i18n="ui.cv.creativo.title">CV Creativo / Frontend</span>
-      <span class="sub" data-i18n="ui.cv.creativo.desc">HTML5, Tailwind, Rendimiento 98-100</span>
+    <a href="./cv/cv_creativo_final.pdf" download data-cv="frontend" class="celda text-xs font-num text-texto hover:text-senal block">
+      <span class="block font-bold mb-1" data-i18n="ui.cv.creativo.title"></span>
+      <span class="sub" data-i18n="ui.cv.creativo.desc"></span>
     </a>
   </div>
 
   <div class="my-6">
-    <a href="mailto:dalmeida.cu@gmail.com" class="btn btn-senal" data-i18n="btn.contact">Contactar Directo</a>
+    <a href="mailto:dalmeida.cu@gmail.com" class="btn btn-senal" data-i18n="btn.contact.footer"></a>
   </div>
 
   <footer class="mt-12 pt-6 border-t border-linea flex flex-col sm:flex-row justify-between text-xs font-num text-tenue">
-    <p data-i18n="footer.rights">© {year} David Almeida Fernández. Todos los derechos reservados.</p>
-    <p>Identidad "Del pedido al asiento" · HTML5 / Tailwind CLI / Vanilla JS</p>
+    <p data-i18n="footer.rights"></p>
+    <p data-i18n="footer.credits"></p>
   </footer>
 </section>

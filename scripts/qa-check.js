@@ -1,239 +1,155 @@
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
+/* qa-check.js | Control determinista sin IA, rápido y completo.
+   Uso: node scripts/qa-check.js [--prod] [--sin-cache] [--solo <ruta>]
+   Sin dependencias. No recorre el árbol: solo FUENTES_GLOBS. Caché por contenido (SHA1). */
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
-const ROOT = process.cwd();
+const ROOT = path.resolve(__dirname, '..');
+const QA_VERSION = '4';               // súbela al cambiar reglas: invalida la caché
+const MAX_BYTES = 300 * 1024, MAX_MS = 5000, MIN_ARCHIVOS = 8;
+const CACHE = path.join(ROOT, '_archivo', '.qa-cache.json');
 
-const BLOQUEA_VOSEO = ['vos', 'tenés', 'querés', 'podés', 'sabés', 'pagás', 'despachás', 'hacés', 'decís', 'vení', 'mirá', 'fijate', 'laburo'];
-
-const AVISO_FRASES = [
-  'líder', 'experto en', 'apasionado', 'proactivo',
-  'innovador', 'disruptivo', 'excelente', 'rockstar', 'ninja',
-  'sinergia', 'orientado a resultados', 'alto rendimiento', 'de primer nivel', 'a medida'
+const FUENTES_GLOBS = [
+  'web/componentes/*.html', 'web/plantillas/*.html', 'web/assets/js/i18n-data.js',
+  'web/dist/index.html', 'context/contenido/*.md', 'cv/variants/*.md', 'outputs/*.md'
 ];
+const PERMITIDAS = ['GESIN', 'As Café', 'Quota', 'Fabrikios', 'Trazio', 'Trayectoria profesional', 'Blog Almeida Arte', 'Almeida Arte'];
+const VOSEO = ['vos', 'tenés', 'querés', 'podés', 'sabés', 'pagás', 'despachás', 'hacés', 'decís', 'vení', 'mirá', 'fijate', 'laburo'];
+const VACIAS = ['líder', 'experto en', 'apasionad[oa]', 'proactiv[oa]', 'innovador(?:a)?', 'disruptiv[oa]', 'excelente',
+  'rockstar', 'ninja', 'sinergia', 'orientad[oa] a resultados', 'alto rendimiento', 'de primer nivel'];
+const PDFS = ['contable', 'hibrido', 'creativo'];
 
-const CIFRA_RE = /([+\d][\d.,]*)\s*(SKUs?|años|clientes|proyectos)/gi;
-const METRICA_RE = /(PageSpeed|Lighthouse)[^\d]{0,40}?(\d{1,3})/gi;
-const DATO_FALTANTE_RE = /\[\[DATO_FALTANTE/;
-const EMOJI_RE = /\p{Extended_Pictographic}/u;
+const REGLAS = {
+  faltante: { n: 'BLOQUEA', m: 'marcador [[DATO_FALTANTE]] sin resolver' },
+  emoji_b: { n: 'BLOQUEA', m: 'emoji en CV/outputs' },
+  emoji_a: { n: 'AVISO', m: 'emoji (desaconsejado)' },
+  voseo: { n: 'BLOQUEA', m: 'voseo o rioplatense' },
+  privado: { n: 'BLOQUEA', m: 'dato privado en entregable' },
+  telefono: { n: 'BLOQUEA', m: 'teléfono +53 en web o contenido' },
+  fuente_md: { n: 'BLOQUEA', m: 'data-fuente apunta a archivo interno' },
+  fuente_no: { n: 'BLOQUEA', m: 'data-fuente fuera de la lista permitida' },
+  seo_title: { n: 'BLOQUEA', m: '<title> supera 60 caracteres' },
+  seo_desc: { n: 'BLOQUEA', m: 'meta description supera 155 caracteres' },
+  vacia: { n: 'AVISO', m: 'frase vacía o superlativo' },
+  cifra: { n: 'AVISO', m: 'cifra inconsistente entre archivos' },
+  metrica: { n: 'AVISO', p: 'BLOQUEA', m: 'métrica de rendimiento no verificada' },
+  nacion: { n: 'AVISO', p: 'BLOQUEA', m: 'afirmación verificable (ciudadanía/nacionalidad/residencia)' },
+  python: { n: 'AVISO', m: 'nivel de Python declarado sin evidencia' },
+  pdf: { n: 'AVISO', p: 'BLOQUEA', m: 'CV sin PDF en outputs' }
+};
 
-const FUENTES_VALIDA = ['GESIN 2016-22', 'As Café 2019', 'Quota 2022-24', 'Fabrikios', 'Trazio', 'profile_raw.md'];
+// Regex precompiladas (sin cuantificadores anidados)
+const RE = {
+  emoji: /\p{Emoji_Presentation}|\uFE0F/u,   // emojis reales; no flechas ni ✓ de interfaz
+  voseo: new RegExp('(?<![\\p{L}])(?:' + VOSEO.join('|') + ')(?![\\p{L}])', 'iu'),
+  disc: /(?<![\p{L}])DISC(?![\p{L}])/u,
+  priv2: /psicosocial|disputas?|\[PRIVADO/i,
+  salario: /(?<![\d.])(?:32|42)\.000(?!\d)/,
+  tel: /\+53/,
+  fuente: /data-fuente=["']([^"']*)["']/g,
+  vacia: new RegExp('(?<![\\p{L}])(?:' + VACIAS.join('|') + ')(?![\\p{L}])', 'iu'),
+  metrica: /PageSpeed|Lighthouse|98-100/i,
+  nacion: /nacionalidad|ciudadanía|ciudadano español|residencia legal/i,
+  py: /python/i, nivel: /intermedio|avanzado|intermediate|advanced/i,
+  cifra: /\+?\s?(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(SKUs?|años|years)/giu,
+  title: /<title[^>]*>([^<]*)<\/title>/i,
+  desc: /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i
+};
 
-const FILES = [
-  'context/profile_raw.md',
-  'context/brand_briefing.md',
-  'context/contenido/content_blocks.md',
-  'cv/variants'
-];
+const args = process.argv.slice(2);
+const PROD = args.includes('--prod'), SIN_CACHE = args.includes('--sin-cache');
+const si = args.indexOf('--solo');
+const SOLO = si >= 0 ? path.resolve(ROOT, args[si + 1] || '') : null;
 
-const AVISO_FILES = [
-  'context/contenido/linkedin_copy.md',
-  'web/assets/js/i18n-data.js'
-];
-
-const findings = [];
-let soloPath = null;
-const si = process.argv.indexOf('--solo');
-if (si !== -1 && process.argv[si + 1]) soloPath = path.resolve(process.argv[si + 1]);
-
-function relOf(p) { return path.relative(ROOT, p); }
-
-function collect(dir, base, out) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === 'node_modules' || e.name === '_archivo' || e.name === 'dist') continue;
-    const full = path.join(dir, e.name);
-    const rel = path.join(base, e.name);
-    if (e.isDirectory()) collect(full, rel, out);
-    else if (e.isFile()) {
-      if (rel.endsWith('package-lock.json') || rel === 'web/assets/css/output.css') continue;
-      out.push(rel);
-    }
-  }
+function expandir(g) {
+  const i = g.lastIndexOf('/'), dir = path.join(ROOT, g.slice(0, i)), base = g.slice(i + 1);
+  if (!fs.existsSync(dir)) return [];
+  if (!base.includes('*')) { const f = path.join(dir, base); return fs.existsSync(f) ? [f] : []; }
+  const re = new RegExp('^' + base.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+  return fs.readdirSync(dir).filter(n => re.test(n)).map(n => path.join(dir, n)).filter(f => fs.statSync(f).isFile());
 }
 
-function collectFiles() {
-  const out = [];
-  for (const entry of FILES) {
-    const full = path.resolve(ROOT, entry);
-    if (!fs.existsSync(full)) continue;
-    const st = fs.statSync(full);
-    if (st.isFile()) out.push(path.relative(ROOT, full));
-    else if (st.isDirectory()) collect(full, entry, out);
+function escanear(txt, rel) {
+  const esCV = /^(cv\/variants|outputs)\//.test(rel);
+  const esCopy = /^(context\/contenido|cv\/variants)\//.test(rel);
+  const esWeb = /^(web|context\/contenido)\//.test(rel);
+  const out = [], lines = txt.split(/\r?\n/);
+  lines.forEach((ln, k) => {
+    const l = k + 1, add = (r, t) => out.push({ r, l, t: (t || ln).trim().slice(0, 60) });
+    if (ln.includes('[[DATO_FALTANTE')) add('faltante');
+    if (RE.emoji.test(ln)) add(esCV ? 'emoji_b' : 'emoji_a');
+    if (RE.voseo.test(ln)) add('voseo');
+    if (RE.disc.test(ln) || RE.priv2.test(ln) || RE.salario.test(ln)) add('privado');
+    if (esWeb && RE.tel.test(ln)) add('telefono');
+    for (const m of ln.matchAll(RE.fuente)) {
+      const v = m[1];
+      if (/\.md|profile_raw/i.test(v)) add('fuente_md', v);
+      else if (!PERMITIDAS.some(p => v.toLowerCase().includes(p.toLowerCase()))) add('fuente_no', v);
+    }
+    if (esCopy && RE.vacia.test(ln)) add('vacia');
+    if (RE.metrica.test(ln)) add('metrica');
+    if (RE.nacion.test(ln)) add('nacion');
+    if (RE.py.test(ln) && RE.nivel.test(ln)) add('python');
+    for (const m of ln.matchAll(RE.cifra)) {
+      const u = /sku/i.test(m[2]) ? 'SKUs' : 'años';
+      if (u === 'SKUs' && m[1].replace(/\D/g, '') === '7000' && /inicial|inicia|central|nave/i.test(ln)) continue; // +7.000 válido como proyecto inicial
+      out.push({ r: 'cifra', l, u, v: m[1].replace(/\D/g, ''), t: m[0].trim() });
+    }
+  });
+  if (rel === 'web/dist/index.html') {
+    const t = RE.title.exec(txt), d = RE.desc.exec(txt);
+    if (t && [...t[1].trim()].length > 60) out.push({ r: 'seo_title', l: 1, t: t[1].trim().slice(0, 40) });
+    if (d && [...d[1].trim()].length > 155) out.push({ r: 'seo_desc', l: 1, t: d[1].trim().slice(0, 40) });
   }
-  const headBase = 'web/componentes/head-base.html';
-  const indexPath = 'web/index.html';
-  if (fs.existsSync(path.resolve(ROOT, indexPath))) out.push(path.relative(ROOT, path.resolve(ROOT, indexPath)));
-  else if (fs.existsSync(path.resolve(ROOT, headBase))) out.push(path.relative(ROOT, path.resolve(ROOT, headBase)));
   return out;
 }
 
-function getGitModifiedFiles() {
-  try {
-    const gitDir = path.join(ROOT, '.git');
-    if (!fs.existsSync(gitDir)) return null;
-
-    execSync('git rev-parse --is-inside-work-tree', { stdio: 'ignore' });
-    
-    const diffFiles = execSync('git diff --name-only HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean);
-    const diffCached = execSync('git diff --name-only --cached', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean);
-    const untracked = execSync('git ls-files --others --exclude-standard', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean);
-    
-    const all = [...new Set([...diffFiles, ...diffCached, ...untracked])];
-    
-    return all.filter(f => fs.existsSync(path.resolve(ROOT, f)) && 
-                          !f.includes('node_modules') && 
-                          !f.includes('dist') &&
-                          !f.endsWith('package-lock.json'));
-  } catch (e) {
-    return null; // No es repo git o hubo error, fallback a collectFiles
-  }
-}
-
-function add(kind, rel, line, msg) {
-  findings.push({ kind, rel, line: line || 0, msg });
-}
-
-function esPublico(rel) {
-  return rel.startsWith('web/') || rel.startsWith('context/contenido/') || rel.startsWith('cv/variants/') || rel.startsWith('outputs/');
-}
-
-function readLines(rel) {
-  const p = path.resolve(ROOT, rel);
-  if (!fs.existsSync(p)) return null;
-  const content = fs.readFileSync(p, 'utf8');
-  return { p, rel, content, lines: content.split(/\r?\n/) };
-}
-
-function checkFile(rel) {
-  rel = rel.replace(/\\/g, '/');
-  const data = readLines(rel);
-  if (!data) return;
-  const text = data.content;
-  const lines = data.lines;
-
-  const publico = esPublico(rel);
-
-  // 1. DATO_FALTANTE (solo en público o siempre? Requisito: no bloquear profile_raw.md)
-  if (publico && text.includes('[[DATO_FALTANTE')) {
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].includes('[[DATO_FALTANTE')) add('BLOQUEA', rel, i + 1, 'contiene [[DATO_FALTANTE sin resolver');
-      }
-  }
-
-  // 2. Patrones BLOQUEA: DISC, psicosocial, disputa(s), 32.000, 42.000, [PRIVADO (SOLO EN PÚBLICO)
-  if (publico) {
-    const bloqueaPatterns = [
-      { re: /\bDISC\b/gi, label: 'DISC' },
-      { re: /\bpsicosocial\b/gi, label: 'psicosocial' },
-      { re: /\bdisputa(s)?\b/gi, label: 'disputa(s)' },
-      { re: /32\.000/g, label: '32.000' },
-      { re: /42\.000/g, label: '42.000' },
-      { re: /\[PRIVADO/g, label: '[PRIVADO' }
-    ];
-
-    for (const pat of bloqueaPatterns) {
-      pat.re.lastIndex = 0;
-      let m;
-      while ((m = pat.re.exec(text)) !== null) {
-        const linea = text.substring(0, m.index).split(/\r?\n/).length;
-        add('BLOQUEA', rel, linea, 'contiene término restringido/privado: "' + pat.label + '"');
-      }
-    }
-
-    // 3. Teléfono "+53" en web o contenido
-    if (rel.startsWith('web/') || rel.startsWith('context/contenido')) {
-      const phone53Re = /\+53(?=\s|\d)/g;
-      phone53Re.lastIndex = 0;
-      let m;
-      while ((m = phone53Re.exec(text)) !== null) {
-        const linea = text.substring(0, m.index).split(/\r?\n/).length;
-        add('BLOQUEA', rel, linea, 'contiene teléfono (+53) prohibido en web y contenido corporativo');
-      }
-    }
-  }
-
-  // 4. Chequeo data-fuente en componentes
-  if (rel.startsWith('web/componentes/')) {
-    const fuenteRe = /data-fuente=["']([^"']+)["']/g;
-    let m;
-    while ((m = fuenteRe.exec(text)) !== null) {
-      const src = m[1];
-      const matchFound = FUENTES_VALIDA.some(f => src.includes(f));
-      if (!matchFound) {
-        const linea = text.substring(0, m.index).split(/\r?\n/).length;
-        add('BLOQUEA', rel, linea, 'data-fuente no válido: "' + src + '"');
-      }
-    }
-  }
-}
-
-function checkSeo(rel) {
-  const data = readLines(rel);
-  if (!data) return;
-  const text = data.content;
-  const titleM = text.match(/<title>([\s\S]*?)<\/title>/i);
-  if (titleM && titleM[1].trim().length > 60) {
-    add('BLOQUEA', rel, 1, '<title> supera 60 caracteres (' + titleM[1].trim().length + ')');
-  }
-  const descM = text.match(/<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]*?)["']/i);
-  if (descM && descM[1].trim().length > 155) {
-    add('BLOQUEA', rel, 1, '<meta name="description"> supera 155 caracteres (' + descM[1].trim().length + ')');
-  }
-}
-
 function main() {
-  let files;
-  if (soloPath) {
-    const rel = path.relative(ROOT, soloPath);
-    if (!fs.existsSync(soloPath)) {
-      console.error('[ERROR] archivo no encontrado: ' + rel);
-      process.exit(2);
-    }
-    files = [rel];
-  } else {
-    const gitFiles = getGitModifiedFiles();
-    if (gitFiles !== null) {
-      if (gitFiles.length === 0) {
-        console.log('[QA] No se detectaron archivos modificados en git.');
-        process.exit(0);
-      }
-      files = gitFiles;
-      console.log('[QA] Validando ' + files.length + ' archivo(s) modificado(s) según git.');
-    } else {
-      files = collectFiles();
-    }
+  const t0 = Date.now();
+  let cache = { version: QA_VERSION, files: {} };
+  if (!SIN_CACHE) {
+    try { const c = JSON.parse(fs.readFileSync(CACHE, 'utf8')); if (c.version === QA_VERSION) cache = c; } catch (_) { /* sin caché */ }
   }
-  for (const f of files) checkFile(f);
-  const seoFile = fs.existsSync(path.resolve(ROOT, 'web/dist/index.html')) ? 'web/dist/index.html' : 'web/componentes/head-base.html';
-  checkSeo(seoFile);
-
-  let nBloquea = 0, nAviso = 0;
-  
-  // Agrupar findings por tipo y mensaje/término
-  const grouped = {};
-  for (const f of findings) {
-    const key = f.kind + '::' + f.msg;
-    if (!grouped[key]) grouped[key] = { kind: f.kind, msg: f.msg, items: [] };
-    grouped[key].items.push(f);
+  let archivos = [...new Set(FUENTES_GLOBS.flatMap(expandir))];
+  if (SOLO) archivos = archivos.filter(f => f === SOLO);
+  const hall = []; let n = 0, deCache = 0, cambio = false;
+  for (const f of archivos) {
+    const rel = path.relative(ROOT, f).split(path.sep).join('/');
+    if (Date.now() - t0 > MAX_MS) { console.error('ABORTADO: supera 5 s en ' + rel); process.exit(2); }
+    const st = fs.statSync(f);
+    if (st.size > MAX_BYTES) { console.log('[AVISO] omitido por tamaño (>300 KB): ' + rel); continue; }
+    const txt = fs.readFileSync(f, 'utf8'), sha = crypto.createHash('sha1').update(txt).digest('hex');
+    const c = cache.files[rel];
+    let h;
+    if (c && c.sha1 === sha) { h = c.h; deCache++; }
+    else { h = escanear(txt, rel); cache.files[rel] = { sha1: sha, h }; cambio = true; }
+    n++; h.forEach(x => hall.push({ ...x, rel }));
   }
+  if (cambio) { try { fs.mkdirSync(path.dirname(CACHE), { recursive: true }); fs.writeFileSync(CACHE, JSON.stringify(cache)); } catch (_) { /* caché opcional */ } }
 
-  for (const key of Object.keys(grouped)) {
-    const g = grouped[key];
-    const total = g.items.length;
-    console.log('[' + g.kind + '] (' + total + ' ocurrencia' + (total > 1 ? 's' : '') + ') ' + g.msg);
-    const shown = g.items.slice(0, 3);
-    for (const item of shown) {
-      console.log('  - ' + item.rel + (item.line ? ':' + item.line : ''));
-    }
-    if (total > 3) {
-      console.log('  - ... +' + (total - 3) + ' más');
-    }
-    if (g.kind === 'BLOQUEA') nBloquea += total;
-    else nAviso += total;
-  }
+  // Cifras: mismo concepto con valores distintos entre archivos
+  const porU = {};
+  hall.filter(x => x.r === 'cifra').forEach(x => { (porU[x.u] = porU[x.u] || new Set()).add(x.v); });
+  const incons = new Set(Object.keys(porU).filter(u => porU[u].size > 1));
+  const lista = hall.filter(x => x.r !== 'cifra' || incons.has(x.u));
+  // PDFs de CV (solo comprobación de existencia)
+  if (!SOLO) PDFS.forEach(v => { if (!fs.existsSync(path.join(ROOT, 'outputs', `cv_${v}_final.pdf`))) lista.push({ r: 'pdf', rel: 'outputs', l: 0, t: `cv_${v}_final.pdf` }); });
 
-  console.log('Resumen: ' + nBloquea + ' BLOQUEA, ' + nAviso + ' AVISO en ' + files.length + ' archivo(s) revisado(s).');
-  process.exit(nBloquea > 0 ? 1 : 0);
+  const nivel = r => (PROD && REGLAS[r].p) ? REGLAS[r].p : REGLAS[r].n;
+  const grupos = {};
+  lista.forEach(x => { const k = nivel(x.r) + '|' + x.r; (grupos[k] = grupos[k] || []).push(x); });
+  let bloquea = 0, aviso = 0; const lineas = [];
+  Object.keys(grupos).sort().forEach(k => {
+    const [nv, r] = k.split('|'), g = grupos[k];
+    nv === 'BLOQUEA' ? bloquea += g.length : aviso += g.length;
+    let msg = REGLAS[r].m;
+    if (r === 'cifra') msg += ' (' + [...incons].map(u => u + ': ' + [...porU[u]].join(' vs ')).join('; ') + ')';
+    const loc = g.slice(0, 3).map(x => x.rel + ':' + x.l + (x.v ? '=' + x.v : '')).join(', ');
+    lineas.push(`[${nv}] (${g.length}) ${msg} - ${loc}${g.length > 3 ? ' ...+' + (g.length - 3) + ' más' : ''}`);
+  });
+  lineas.slice(0, 40).forEach(l => console.log(l));
+  console.log(`Resumen${PROD ? ' (--prod)' : ''}: ${n} archivos revisados (${deCache} desde caché) en ${Date.now() - t0} ms. ${bloquea} BLOQUEA, ${aviso} AVISO.`);
+  if (!SOLO && n < MIN_ARCHIVOS) { console.error(`ERROR: solo ${n} archivos revisados (mínimo ${MIN_ARCHIVOS}). Revisa FUENTES_GLOBS.`); process.exit(1); }
+  process.exit(bloquea > 0 ? 1 : 0);
 }
-
 main();

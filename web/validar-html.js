@@ -22,26 +22,31 @@ let hasWarnings = false;
 let i18nKeys = null;
 let i18nError = null;
 
+function aplanarDiccionario(obj, prefix, acc) {
+  acc = acc || {};
+  for (const k of Object.keys(obj)) {
+    const v = obj[k];
+    const full = prefix ? prefix + '.' + k : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) aplanarDiccionario(v, full, acc);
+    else acc[full] = v;
+  }
+  return acc;
+}
+
 function cargarDiccionarioI18n() {
-  if (!fs.existsSync(I18N_PATH)) {
-    i18nError = 'i18n-data.js no encontrado en assets/js/';
+  // Fuente única de verdad: assets/data/*.json (ya no se depende de fetch en i18n-data.js).
+  const esPath = path.join(__dirname, 'assets', 'data', 'es.json');
+  const enPath = path.join(__dirname, 'assets', 'data', 'en.json');
+  if (!fs.existsSync(esPath) || !fs.existsSync(enPath)) {
+    i18nError = 'No se encontraron assets/data/es.json o en.json.';
     return;
   }
   try {
-    const code = fs.readFileSync(I18N_PATH, 'utf-8');
-    const sandbox = { console, setTimeout, clearTimeout, setInterval, clearInterval, Buffer, window: {} };
-    vm.runInNewContext(code, sandbox, { filename: I18N_PATH });
-    const data = sandbox.window && sandbox.window.i18nData ? sandbox.window.i18nData : sandbox.i18nData;
-    if (data) {
-      i18nKeys = {
-        es: new Set(Object.keys(data.es || {})),
-        en: new Set(Object.keys(data.en || {}))
-      };
-    } else {
-      i18nError = 'No se encontró i18nData en sandbox.';
-    }
+    const es = aplanarDiccionario(JSON.parse(fs.readFileSync(esPath, 'utf-8')));
+    const en = aplanarDiccionario(JSON.parse(fs.readFileSync(enPath, 'utf-8')));
+    i18nKeys = { es: new Set(Object.keys(es)), en: new Set(Object.keys(en)) };
   } catch (e) {
-    i18nError = `Error parseando i18n-data.js: ${e.message}`;
+    i18nError = `Error parseando diccionarios i18n: ${e.message}`;
   }
 }
 
@@ -208,6 +213,16 @@ function validateHtmlFile(filePath) {
   while ((srcMatch = srcRegex.exec(content)) !== null) {
     const val = srcMatch[1];
     if (val.startsWith('http') || val.startsWith('mailto:') || val.startsWith('tel:') || val.startsWith('#')) continue;
+    // 8e-i. href a .md es ERROR
+    if (val.endsWith('.md')) {
+      fileErrors.push(`href local apunta a archivo .md: ${val}`);
+      continue;
+    }
+    // 8e-ii. href con ../ sale de dist/ es ERROR
+    if (val.startsWith('../')) {
+      fileErrors.push(`href con ../ sale de dist/: ${val}`);
+      continue;
+    }
     if (val.startsWith('./') || val.startsWith('/')) {
       const resolved = path.join(DIST_DIR, val.replace(/^\.\//, '').replace(/^\//, ''));
       if (!fs.existsSync(resolved)) {
@@ -312,22 +327,19 @@ function validarSitemap() {
 function reportarClavesNoUsadas() {
   if (!i18nKeys) return;
   const allHtml = getHtmlFiles(DIST_DIR).map(f => fs.readFileSync(f, 'utf8')).join('\n');
-  const usedEs = new Set();
-  const usedEn = new Set();
-  const usageRegex = /data-i18n=["']([^"']+)["']/gi;
+  const used = new Set();
   let m;
-  while ((m = usageRegex.exec(allHtml)) !== null) {
-    usedEs.add(m[1]);
-    usedEn.add(m[1]);
-  }
-  const noUsadasEs = [...i18nKeys.es].filter(k => !usedEs.has(k));
-  const noUsadasEn = [...i18nKeys.en].filter(k => !usedEn.has(k));
+  const usageRegex = /data-(?:i18n|pref-key|est-key|nombre-key)=["']([^"']+)["']/gi;
+  while ((m = usageRegex.exec(allHtml)) !== null) used.add(m[1]);
+  // Claves consumidas dinámicamente por pedido.js: 'ui.' + data-est
+  const dynamicRegex = /data-est=["']([^"']+)["']/gi;
+  while ((m = dynamicRegex.exec(allHtml)) !== null) used.add('ui.' + m[1]);
+  const noUsadasEs = [...i18nKeys.es].filter(k => !used.has(k));
   if (noUsadasEs.length > 0) {
     console.log('⚠ [WARN]  Claves i18n no usadas en ES:');
-    noUsadasEs.slice(0, 5).forEach(k => console.log(`   - ${k}`));
-    if (noUsadasEn > 5) console.log(`   ... +${noUsadasEs.length - 5} más`);
-    if (!isProd) hasWarnings = true;
-    else hasErrors = true;
+    noUsadasEs.slice(0, 8).forEach(k => console.log(`   - ${k}`));
+    if (noUsadasEs.length > 8) console.log(`   ... +${noUsadasEs.length - 8} más`);
+    hasWarnings = true; // NUNCA bloquea: las claves de reserva son válidas.
   }
 }
 

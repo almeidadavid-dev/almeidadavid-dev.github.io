@@ -36,7 +36,7 @@
   }
 
   function translatePage() {
-    if (typeof i18nData === 'undefined') return;
+    if (typeof i18nData === 'undefined' || Object.keys(i18nData[currentLang] || {}).length === 0) return;
     const dictionary = i18nData[currentLang];
     if (!dictionary) return;
 
@@ -69,7 +69,11 @@
   function init() {
     currentLang = getStoredLang();
     document.documentElement.setAttribute('lang', currentLang);
-    translatePage();
+    if (window.i18nReady) {
+      translatePage();
+    } else {
+      window.addEventListener('i18nReady', translatePage);
+    }
 
     // Event delegation para botones de cambio de idioma [data-lang-toggle] o [data-set-lang]
     document.addEventListener('click', (e) => {

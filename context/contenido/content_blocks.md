@@ -31,11 +31,11 @@
 | Clave `data-i18n` | Texto en Español (ES) | Text in English (EN) |
 | :--- | :--- | :--- |
 | `hero.eyebrow` | Finanzas Operativas & Desarrollo Frontend | Operational Finance & Frontend Development |
-| `hero.title` | El puente entre el control financiero y el código de alto rendimiento | The bridge between financial control and high-performance code |
+| `hero.title` | El puente entre el control financiero y el código | The bridge between financial control and code |
 | `hero.description` | Licenciado en Contabilidad y Finanzas con +10 años de experiencia uniendo dirección contable, optimización de costes (pricing/escandallos), gestión de e-commerce y desarrollo web estático orientado al ROI. | Bachelor in Accounting & Finance with 10+ years combining accounting direction, cost optimization (pricing/recipe costing), e-commerce operations, and ROI-driven static web development. |
 | `hero.cta.primary` | Ver Proyectos | View Projects |
 | `hero.cta.secondary` | Contactar Directo | Direct Contact |
-| `hero.badge` | Nacionalidad Española · Disponibilidad Inmediata | Spanish Citizenship · Immediate Availability |
+| `hero.badge` | Reubicación prevista para 2027 | Relocation Planned for 2027 | <!-- TODO-CIUDADANIA: reemplazar con literal cuando llegue el trámite -->
 
 ---
 
@@ -46,13 +46,13 @@
 | `about.eyebrow` | Perfil Híbrido & Resiliencia Operativa | Hybrid Profile & Operational Resilience |
 | `about.title` | Visión Estratégica, Control Numérico y Ejecución Técnica | Strategic Vision, Numerical Control, and Technical Execution |
 | `about.p1` | No solo construyo sitios web ultrarrápidos; entiendo de primera mano si un modelo de negocio o un e-commerce es financieramente sostenible. Mi formación como Licenciado en Contabilidad y Finanzas (Univ. de La Habana, 2014) se combina con más de una década auditando balances, parametrizando ERPs (Odoo) y optimizando márgenes mediante escandallos técnicos. | I don't just build lightning-fast websites; I understand firsthand whether a business model or e-commerce is financially sustainable. My background in Accounting and Finance (Univ. of Havana, 2014) pairs with over a decade auditing balance sheets, configuring ERPs (Odoo), and optimizing margins through technical recipe costing. |
-| `about.p2` | Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético (Perfil DISC C/D), capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos. | Accustomed to operating in complex, resource-constrained environments, I bring a data-driven mindset, ethical rigor (DISC C/D profile), the ability to audit massive inventories (10,000+ SKUs), and the skill to build static web solutions without heavy dependencies or superfluous costs to European SMBs. |
+| `about.p2` | Acostumbrado a operar en entornos de alta complejidad y recursos limitados, aporto a cualquier Pyme o agencia europea una mentalidad data-driven, rigor ético, capacidad para auditar inventarios masivos (+10.000 SKUs) y la habilidad de programar soluciones web estáticas sin dependencias pesadas ni costes superfluos. Actualmente desarrollo Trazio Studio (webs estáticas en producción) y dirijo el desarrollo técnico y la gestión editorial del Blog Almeida Arte (Astro 5 + content collections), un proyecto conjunto con mi padre — tasador de arte con más de 40 años de experiencia — donde gestiono la publicación, el calendario de contenidos y la estrategia digital completa. | Accustomed to operating in complex, resource-constrained environments, I bring a data-driven mindset, ethical rigor, the ability to audit massive inventories (10,000+ SKUs), and the skill to build static web solutions without heavy dependencies or superfluous costs to European SMBs. I am currently developing Trazio Studio (static websites in production) and directing the technical development and editorial management of Blog Almeida Arte (Astro 5 + content collections), a joint project with my father — an art appraiser with 40+ years of experience — where I manage publishing, the content calendar and the full digital strategy. |
 | `about.stat1.num` | +10 | 10+ |
 | `about.stat1.label` | Años de Experiencia Acumulada | Years of Cumulative Experience |
 | `about.stat2.num` | +10.000 | 10,000+ |
 | `about.stat2.label` | SKUs Auditados en Inventarios | SKUs Audited in Inventories |
-| `about.stat3.num` | 98-100 | 98-100 |
-| `about.stat3.label` | Google PageSpeed en Webs Estáticas | Google PageSpeed on Static Sites |
+| `about.stat3.num` | +12 | 12 |
+| `about.stat3.label` | Proyectos B2B (GESIN) | B2B Projects (GESIN) |
 
 ---
 
@@ -73,10 +73,11 @@
 | `services.card2.f2` | Auditoría de stock masivo y régimen de consignación | Massive stock auditing & international consignment control |
 | `services.card2.f3` | Diseño vectorial de producción (CorelDRAW) y troquelado | Vectorial production design (CorelDRAW) & die-cutting |
 | `services.card3.title` | Desarrollo Frontend & Automatización | Frontend Development & Automation |
-| `services.card3.desc` | Maquetación web de ultra-alto rendimiento (PageSpeed 98-100) en HTML5 semántico, Tailwind CSS y JavaScript puro, libre de mantenimiento complejo. | Ultra-high performance web development (PageSpeed 98-100) using semantic HTML5, Tailwind CSS, and Vanilla JS, maintenance-free. |
+| `services.card3.desc` | Maquetación web optimizada al máximo en HTML5 semántico, Tailwind CSS y JavaScript puro, libre de mantenimiento complejo. | Maximally optimized web development using semantic HTML5, Tailwind CSS, and Vanilla JS, maintenance-free. |
 | `services.card3.f1` | Arquitectura de webs estáticas con motores Node.js custom | Static web architecture with custom Node.js build engines |
 | `services.card3.f2` | Motores i18n nativos e interfaces adaptadas a 3G/4G | Native i18n engines & 3G/4G optimized interfaces |
-| `services.card3.f3` | Web Scraping comercial con Python e integración de IA | Commercial Web Scraping with Python & AI workflows |
+| `services.card3.f3` | Automatización con scripts propios e integración de IA | Automation with custom scripts & AI integration |
+| `services.card3.f4` | Gestión editorial de contenidos (calendario, publicación, email marketing) | Editorial content management (calendar, publishing, email marketing) |
 
 ---
 
@@ -95,11 +96,11 @@
 | `projects.p1.tag4` | CorelDRAW Preprensa | CorelDRAW Prepress |
 | `projects.p2.title` | Trazio Studio — Desarrollo Web Estático | Trazio Studio — Static Web Development |
 | `projects.p2.role` | Lead Web Architect & Creador | Lead Web Architect & Creator |
-| `projects.p2.desc` | Estudio de desarrollo web enfocado en el máximo rendimiento (Google PageSpeed 98-100). Implementación de arquitectura estática basada en HTML5 semántico, Tailwind CSS CLI, Vanilla JS y script Node.js custom (`compilar.js`) para inyección modular de componentes, motor i18n bilingüe nativo sin librerías externas y cero coste de servidor. | Web development study focused on peak performance (Google PageSpeed 98-100). Implementation of static architecture using semantic HTML5, Tailwind CSS CLI, Vanilla JS, and a custom Node.js script (`compilar.js`) for modular component injection, native bilingual i18n, and zero hosting overhead. |
+| `projects.p2.desc` | Estudio de desarrollo web enfocado en el máximo rendimiento. Implementación de arquitectura estática basada en HTML5 semántico, Tailwind CSS CLI, Vanilla JS y script Node.js custom (`compilar.js`) para inyección modular de componentes, motor i18n bilingüe nativo sin librerías externas y cero coste de servidor. | Web development study focused on peak performance. Implementation of static architecture using semantic HTML5, Tailwind CSS CLI, Vanilla JS, and a custom Node.js script (`compilar.js`) for modular component injection, native bilingual i18n, and zero hosting overhead. |
 | `projects.p2.tag1` | HTML5 / Tailwind CLI | HTML5 / Tailwind CLI |
 | `projects.p2.tag2` | Vanilla JS (ES6+) | Vanilla JS (ES6+) |
 | `projects.p2.tag3` | Node.js Compilador | Node.js Compiler |
-| `projects.p2.tag4` | PageSpeed 98-100 | PageSpeed 98-100 |
+| `projects.p2.tag4` | Arquitectura Estática | Static Architecture |
 | `projects.p3.title` | Quota S.R.L. — Parametrización Odoo ERP | Quota S.R.L. — Odoo ERP Implementation |
 | `projects.p3.role` | Director Financiero y de Operaciones | Financial & Operations Director |
 | `projects.p3.desc` | Configuración e implantación completa de Odoo ERP para Pyme de 12 a 14 colaboradores: módulos de Contabilidad, Almacén, Consignaciones Internacionales, RRHH y Cajas. Creación de puentes de integración entre exportaciones Odoo y modelos dinámicos en Excel para la emisión de Estados Financieros oficiales ante organismos tributarios. | Full Odoo ERP setup and implementation for a 12-14 employee SMB: Accounting, Warehouse, International Consignment, HR, and Cash modules. Built automated bridges between Odoo exports and dynamic Excel models for official Financial Statement filings. |
@@ -107,6 +108,27 @@
 | `projects.p3.tag2` | Tesorería / Cash Flow | Treasury / Cash Flow |
 | `projects.p3.tag3` | Fichas de Importación | Import Cost Sheets |
 | `projects.p3.tag4` | Modelos Excel | Excel Financial Models |
+| `projects.p4.title` | GESIN — 5+ Años como Socio en Auditoría y Balances | GESIN — 5+ Years as Partner in Auditing & Balance Sheets |
+| `projects.p4.role` | Consultor Contable, Financiero y de Inventarios (Socio) | Accounting, Financial & Inventory Consultant (Partner) |
+| `projects.p4.desc` | Más de 5 años y medio como socio en cooperativa de servicios B2B. Inicio con inventarios físicos masivos (+10.000 SKUs acumulados, +7.000 en proyecto inicial de suministros hospitalarios), evolucionando a depuración de cuentas, saldos y balances, modelos relacionales en Excel e informes financieros para revisión de impuestos ante organismos fiscales. Ejecución de +12 proyectos B2B para corporaciones y empresas públicas. | Over 5.5 years as partner in a B2B services cooperative. Started with massive physical inventories (10,000+ accumulated SKUs, 7,000 in initial hospital supply project), evolving into account, balance and ledger cleanup, relational Excel models, and financial reports for tax review before fiscal authorities. Executed 12+ B2B projects for corporations and public companies. |
+| `projects.p4.tag1` | +10.000 SKUs | 10,000+ SKUs |
+| `projects.p4.tag2` | Depuración de balances | Balance Sheet Cleanup |
+| `projects.p4.tag3` | Informes fiscales | Tax Reports |
+| `projects.p4.tag4` | +12 proyectos B2B | 12+ B2B Projects |
+| `projects.p5.title` | As Café & Avanz — Costes, Nóminas y Control de Caja | As Café & Avanz — Costing, Payroll & Cash Control |
+| `projects.p5.role` | Analista de Costes y Contable Principal | Cost Analyst & Lead Accountant |
+| `projects.p5.desc` | Diseño del sistema de costes con +50 escandallos técnicos y ERP Axispos en restaurante gourmet (As Café). En taller de artes gráficas (Avanz): reconstrucción de registros contables, escandallos por hora/máquina, control de caja fuerte y liquidación de nóminas para 15 trabajadores. Experiencias operativas de menor calado pero con aplicación directa de control de costes y tesorería. | Cost system design with 50+ technical recipe costings and Axispos ERP in a gourmet restaurant (As Café). At a graphic arts workshop (Avanz): accounting records reconstruction, machine/hour cost sheets, cash vault control, and payroll settlement for 15 workers. Lower-profile operational experiences but with direct application of cost control and treasury management. |
+| `projects.p5.tag1` | Escandallos +50 | 50+ Recipe Costings |
+| `projects.p5.tag2` | Nóminas 15 | Payroll 15 |
+| `projects.p5.tag3` | Control de caja | Cash Control |
+| `projects.p5.tag4` | Axispos ERP | Axispos ERP |
+| `projects.p6.title` | Blog Almeida Arte — Editorial Técnico | Blog Almeida Arte — Technical Publishing |
+| `projects.p6.role` | Arquitecto Técnico & Gestor de Contenidos | Technical Architect & Content Manager |
+| `projects.p6.desc` | Proyecto editorial profesional conjunto con tasador de arte de 40+ años, publicado en blog.almeidaarte.com. Desarrollado en Astro 5 con content collections tipadas (TypeScript), taxonomía avanzada (5 secciones, 40+ artículos con pipeline de estados) y gestión operativa completa: calendario editorial, publicación, email marketing y edición multimedia asistida por IA. RSS/sitemap automático. | Professional publishing project with a 40+ year veteran art appraiser, live at blog.almeidaarte.com. Built on Astro 5 with typed content collections (TypeScript), advanced taxonomy (5 sections, 40+ articles with state pipeline) and full operational management: editorial calendar, publishing, email marketing and AI-assisted multimedia editing. Automatic RSS/sitemap. |
+| `projects.p6.tag1` | Astro 5 | Astro 5 |
+| `projects.p6.tag2` | Content Collections | Content Collections |
+| `projects.p6.tag3` | TypeScript | TypeScript |
+| `projects.p6.tag4` | Gestión Editorial | Content Operations |
 
 ---
 
@@ -129,11 +151,11 @@
 | `timeline.job3.company` | Grupo Creativo Avanz | Avanz Creative Group |
 | `timeline.job3.desc` | Auditoría contable, reconstrucción de registros históricos en Excel, reestructuración de pricing por hora/máquina y gestión de nóminas para 15 trabajadores. | Accounting audit, historical record reconstruction in Excel, machine/hour pricing restructuring, and payroll management for 15 workers. |
 | `timeline.job4.date` | Oct 2021 – Abr 2024 | Oct 2021 – Apr 2024 |
-| `timeline.job4.role` | Controlador Financiero / Controller (Consultoría externa) | Financial Controller (External consulting) |
+| `timeline.job4.role` | Controlador Financiero / Controller (Socio de la cooperativa) | Financial Controller (Cooperative Partner) |
 | `timeline.job4.company` | CNA Cooperativa J.M. Galardi | J.M. Galardi Construction Cooperative |
-| `timeline.job4.desc` | Control de costes por proyecto de ejecución, liquidación corporativa legal de la sociedad, elaboración de modelo de reparto patrimonial notariado y tasación de activos fijos. | Project cost control, legal corporate liquidation of the entity, notarized equity distribution modeling, and fixed asset valuation. |
+| `timeline.job4.desc` | Contador Financiero de la cooperativa: llevanza integral de contabilidad, tesorería, costes por procesos/proyecto y nómina. Diseño y ejecución del procedimiento completo de liquidación, disolución y cierre legal ante administración tributaria, con modelo de reparto patrimonial notariado y tasación de activos fijos. | Financial Accountant of the cooperative: full accounting, treasury, process/project costing, and payroll management. Design and execution of the complete liquidation, dissolution and legal closure procedure before tax authorities, with notarized equity distribution model and fixed asset valuation. |
 | `timeline.job5.date` | Ago 2016 – Ene 2022 | Aug 2016 – Jan 2022 |
-| `timeline.job5.role` | Consultor Contable, Financiero y de Inventarios | Accounting, Financial & Inventory Consultant |
+| `timeline.job5.role` | Consultor Contable, Financiero y de Inventarios (Socio) | Accounting, Financial & Inventory Consultant (Partner) |
 | `timeline.job5.company` | GESIN — Gestión de Servicios Integrales | GESIN — Integrated Services Management |
 | `timeline.job5.desc` | Auditoría de inventarios masivos (+10.000 SKUs acumulados), saneamiento de balances de submayores, modelos relacionales en Excel y regularización fiscal de mermas. | Audit of massive inventories (10,000+ accumulated SKUs), subledger balance cleanup, relational Excel models, and loss tax regularization. |
 | `timeline.job6.date` | Abr 2019 – Ago 2019 | Apr 2019 – Aug 2019 |
@@ -153,11 +175,12 @@
 | :--- | :--- | :--- |
 | `contact.eyebrow` | ¿Hablamos de Números y Código? | Let's Talk Numbers and Code |
 | `contact.title` | Listo para Aportar Solvencia a Tu Proyecto | Ready to Bring Solvency to Your Project |
-| `contact.subtitle` | Con residencia legal y ciudadanía española desde el primer día, busco incorporarme a PYMEs o agencias que valoren la precisión, el control de costes y la eficiencia tecnológica. | Holding Spanish citizenship with full legal residency from day one, I am seeking to join SMBs or agencies that value precision, cost control, and tech efficiency. |
+| `contact.subtitle` | Reubicación prevista para 2027, busco incorporarme a PYMEs o agencias que valoren la precisión, el control de costes y la eficiencia tecnológica. | Holding relocation planned for 2027, I am seeking to join SMBs or agencies that value precision, cost control, and tech efficiency. | <!-- TODO-CIUDADANIA: reemplazar con literal cuando llegue el trámite -->
+| `contact.availability` | Disponibilidad de incorporación inmediata para proyectos y colaboración a distancia desde Cuba con reubicación prevista para 2027. | Availability for immediate joining on projects and remote collaboration from Cuba with relocation planned for 2027. |
 | `contact.email.label` | Correo Profesional | Professional Email |
 | `contact.phone.label` | Teléfono Directo | Direct Phone |
 | `contact.location.label` | Ubicación / Traslado | Location / Relocation |
-| `contact.location.value` | La Habana, Cuba ➔ España (~2027) | Havana, Cuba ➔ Spain (~2027) |
+| `contact.location.value` | La Habana, Cuba ➔ Destino Europa (~2027) | Havana, Cuba ➔ Europe Destination (~2027) |
 | `contact.github.label` | Perfil GitHub | GitHub Profile |
 | `contact.linkedin.label` | Perfil LinkedIn | LinkedIn Profile |
 | `footer.rights` | © 2026 David Almeida Fernández. Todos los derechos reservados. | © 2026 David Almeida Fernández. All rights reserved. |
@@ -165,6 +188,6 @@
 ---
 
 ## 🔒 VERIFICACIÓN DE REGLAS DE QA
-- ✅ **Cero invención:** Cada cifra (+10 años, +10.000 SKUs, +50 escandallos, PageSpeed 98-100, 12-14 colaboradores) proviene directamente de `context/profile_raw.md`.
+- ✅ **Cero invención:** Cada cifra (+10 años, +10.000 SKUs, +50 escandallos, 12-14 colaboradores) proviene directamente de `context/profile_raw.md`.
 - ✅ **Cero superlativos vacíos:** Se han eliminado términos inflados ("experto mundial", "líder imbatible"); los logros se expresan con métricas reales y funciones técnicas.
 - ✅ **Alineación con la arquitectura técnica:** Todas las claves coinciden con la convención i18n requerida por `web/assets/js/i18n-data.js`.

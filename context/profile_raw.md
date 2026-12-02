@@ -163,16 +163,26 @@
 
 ## PROYECTOS PARALELOS ACTIVOS
 
+### Inicio en Desarrollo Web (Enero 2024)
+- ✅ [CONFIRMADO] **Inicio en web:** Enero 2024 — Primer contacto con WordPress, desarrollo de primeras webs pequeñas de prueba para mostrar productos, aprendiendo de forma autodidacta.
+- ✅ [CONFIRMADO] **Marca Trazio Studio:** Proyectos web desde 2024; estudio operativo formal desde agosto 2026. Incluye portafolios propios y el Blog Almeida Arte (Astro).
+
 ### Trazio Studio y Portafolio Web
-- ✅ [CONFIRMADO] **Propósito y arquitectura técnica:** Estudio y marca de desarrollo web estático ultraligero (HTML5 semántico + Tailwind CSS CLI + Vanilla JavaScript + scripts Node de compilación).
+- ✅ [CONFIRMADO] **Propósito y arquitectura técnica:** Estudio y marca de desarrollo web estático ultraligero (HTML5 semántico + Tailwind CSS CLI + Vanilla JavaScript + scripts Node de compilación). Operativo desde agosto 2026.
 - ✅ [CONFIRMADO] **Proyectos y Demos desarrollados:**
   1. `traziostudio.com` (Arquitectura de marca de estudio web estático).
-  2. Portafolio técnico personal (David Almeida).
+  2. Portafolio técnico personal (David Almeida) — 2 portafolios propios en producción.
   3. Web de servicios profesionales (Proyecto web de servicios técnicos para su padre).
   4. Web corporativa `fabrikios.com` (WordPress + CSS modular + Catálogo).
   5. Landing de producto especializada para Organizadores de Fabrikios.
   6. Calculadora interactiva de Baterías (Herramienta interactiva en JavaScript puro).
-- 🟡 [FRAMING] **Racional técnico:** Migración a desarrollo estático por rendimiento extremo (98-100 PageSpeed), seguridad total, cero costes de servidores y entrega de webs limpias donde el cliente se siente partícipe y asesorado en cada paso.
+- ✅ [CONFIRMADO] **Blog Almeida Arte (proyecto familiar conjunto):** Blog técnico y editorial de tasación de arte desarrollado con su padre (Luis, tasador con 40+ años de experiencia). URL: `https://blog.almeidaarte.com` (subdominio propio en Cloudflare), con enlace desde el blog profesional de su padre. Proyecto continuo que se mantendrá activo desde España.
+  - **Stack técnico:** Astro 5 (static site generation), Content Collections con schema TypeScript, CSS tokenizado, Vanilla JS para animaciones SVG (hero orbital), RSS/sitemap automático, formulario de suscripción con Netlify Functions, búsqueda client-side.
+  - **Arquitectura editorial:** Taxonomía diseñada desde cero (5 secciones, 5 etiquetas, series, páginas fijas) con regla de visibilidad por mínimos publicados. Matriz de 40+ artículos en CSV con pipeline de estados (idea → programado → adaptado-v1 → final), frontmatter tipado, y workflow de revisión con experto (lectura final del padre). Decisiones documentadas en DECISIONS.md (D1-D28).
+  - **Componentes clave:** Hero.astro (mapa SVG animado con órbita por sección), ArticleCard.astro (imagen optimizada + description como lead).
+  - **Gestión operativa completa (con IA):** Planificación y publicación de contenidos, calendario editorial, revisión, edición de videos e imágenes, gestión de correo y email marketing. Rol de David: organización técnica, edición, subida y control del pipeline; rol del padre: expertise en tasación y respuesta de consultas en artículos.
+  - **Repositorio:** `blog/` (sitio Astro) + `docs/data/02-entrevista-blog/blog-conceptual/` (motor editorial).
+- 🟡 [FRAMING] **Racional técnico:** Migración a desarrollo estático por rendimiento extremo, seguridad total, cero costes de servidores y entrega de webs limpias donde el cliente se siente partícipe y asesorado en cada paso.
 
 ---
 
@@ -203,7 +213,7 @@
 | ✅ [CONFIRMADO] | Plotter de corte (Cameo) | Intermedio | Silhouette Studio, troquelado de pegatinas y rotulación |
 | ✅ [CONFIRMADO] | IA / Prompt Engineering | Avanzado | GEO, agentes CLI (OpenCode/Trae), workflows de desarrollo |
 | ✅ [CONFIRMADO] | SEO on-page & Copywriting | Intermedio | Metodología AIDA, captación orgánica multicanal, Google Business |
-| 🔴 [PENDIENTE] | Python & Scraping | Intermedio (aplicado) | [[DATO_FALTANTE: evidencia verificable de un proyecto Python en uso real]]. Hasta resolverlo, CVs y web no declaran nivel de Python. |
+| 🔴 [PENDIENTE] | Python & Scraping | Básico (en consolidación) | [[DATO_FALTANTE: evidencia verificable de un proyecto Python en uso real]]. Mantener como básico hasta que David confirme nivel avanzado con evidencia. No declarar nivel intermedio/avanzado en CVs ni web. |
 | 🟡 [FRAMING] | Inglés | B2 estimado | Lectura técnica fluida y comunicación profesional (no certificado por marco MCER) |
 | ✅ [CONFIRMADO] | Otros ERPs | Intermedio | Integravisión, Versat Sarasola, Mistral, Siscema Plus |
 

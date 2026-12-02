@@ -4,12 +4,12 @@
 @font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-600.woff2) format("woff2");font-weight:600;font-display:swap}
 
-:root{--fondo:#111A27;--capa:#172233;--linea:#2C3B52;--trazo:#6C84A3;--texto:#E7EDF4;--tenue:#9AA9BC;--senal:#FFD21F;--sobre-senal:#111A27;
+:root{--fondo:#111A27;--capa:#172233;--linea:#2C3B52;--trazo:#6C84A3;--texto:#E7EDF4;--tenue:#9AA9BC;--senal:#FFD21F;--sobre-senal:#111A27;--arte:#C4622D;
 --f-display:"Big Shoulders Display",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;
 --f-num:"IBM Plex Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
 --f-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --pad:3.4rem;--rail:1.5rem;color-scheme:dark}
-[data-tema=plano]{--fondo:#E8EDF2;--capa:#F4F7FA;--linea:#C3CDD8;--trazo:#52657D;--texto:#14202E;--tenue:#4A5B70;color-scheme:light}
+[data-tema=plano]{--fondo:#E8EDF2;--capa:#F4F7FA;--linea:#C3CDD8;--trazo:#52657D;--texto:#14202E;--tenue:#4A5B70;--arte:#A34A1F;color-scheme:light}
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scrollbar-color:var(--trazo) var(--fondo)}
@@ -61,6 +61,10 @@ html body h3{font-size:1.6rem;margin-bottom:.4rem}
 
 /* Celdas: bloques que se dibujan por el perímetro (ver animations.css) */
 .celda{--l:linear-gradient(var(--trazo),var(--trazo));padding:1rem 1.1rem;background-color:var(--capa);background-repeat:no-repeat;background-image:var(--l),var(--l),var(--l),var(--l);background-position:left top,right top,right bottom,left bottom;background-size:100% 1px,1px 100%,100% 1px,1px 100%}
+.celda-editorial{box-shadow:inset 3px 0 var(--arte)}
+.text-arte{color:var(--arte)}
+.border-arte{border-color:var(--arte)}
+.bg-arte{background-color:var(--arte)}
 .hechos{list-style:none;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .pend{border:1px dashed var(--tenue);padding:.5rem .7rem;color:var(--tenue);font:italic .85rem var(--f-num);margin-top:.7rem}
 
@@ -122,4 +126,35 @@ details.celda>:not(summary){margin-top:.8rem}
 .gantt-barra{position:absolute;top:2px;bottom:2px;left:var(--ini);width:var(--dur);min-width:.5rem;border:1px solid var(--trazo);background:var(--fondo);font:.65rem/1.2rem var(--f-num);padding:0 .4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gantt-barra.actual{background:var(--senal);color:var(--sobre-senal);border-color:var(--senal);font-weight:600}
 @supports (animation-timeline:view()){.gantt-barra{transform-origin:left;animation:traza linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
-@media (max-width:47.99rem){#estado{position:fixed;left:var(--pad);right:1.6rem;bottom:1.7rem;z-index:5;padding:.25rem 0;background:var(--fondo);font-size:.7rem}}
+@media (max-width:47.99rem){
+  /* Navbar: Logo y controles arriba, Estado envuelto abajo */
+  nav.barra{flex-wrap:wrap;padding:.6rem 0}
+  .logo{order:1;font-size:clamp(1rem,6vw,1.1rem);max-width:60%}
+  nav.barra > div:last-child{order:2;flex-wrap:wrap;justify-content:flex-end}
+  #traza{min-height:44px;white-space:nowrap}
+  #estado{order:3;width:100%;text-align:center;margin-top:.4rem;padding:.2rem 0;border-top:1px dashed var(--linea);font-size:.65rem;color:var(--tenue)}
+  
+  /* Footer: Compactación y colapso de rejilla */
+  #contacto{padding:2.2rem 0 1.2rem}
+  .cajetin{grid-template-columns:1fr;margin:.5rem 0;gap:0}
+  .cajetin>div{padding:.4rem .6rem}
+  #contacto .grid{margin:1rem 0;gap:.6rem} /* Celdas CV */
+  #contacto > .my-6{margin:.8rem 0} /* Botón contacto */
+  #contacto footer{margin-top:1.5rem;padding-top:.8rem}
+
+  /* Gantt: Apilamiento vertical (Etiqueta arriba, barra debajo) */
+  .gantt-in{min-width:100%}
+  .gantt-fila{height:3.2rem;margin-top:.6rem;border-top:1px dashed var(--linea);position:relative}
+  .gantt-barra{top:1.9rem;height:.8rem;color:transparent;padding:0;overflow:visible}
+  .gantt-barra::before{content:attr(data-label);position:absolute;top:-1.4rem;left:0;color:var(--texto);font:600 .7rem var(--f-num);white-space:nowrap;text-indent:0}
+  
+  /* Lente: Botones en columna full-width en Hero */
+  .lente-hero{flex-direction:column;align-items:stretch;margin-top:1.2rem}
+  .lente-hero button{width:100%;justify-content:flex-start}
+}
+@media (min-width:48rem){
+  /* Footer: compactar espaciado interno en escritorio (el .col mantiene sus 60vh de línea de proceso) */
+  #contacto{padding-top:2.5rem}
+  .cajetin{margin:.8rem 0}
+}
+.deshabilitado{opacity:.45;pointer-events:none}

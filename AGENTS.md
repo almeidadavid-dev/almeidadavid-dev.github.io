@@ -39,4 +39,5 @@ Propósito: Definición unificada de roles, reglas globales y directrices de com
 - Prohibido leer: node_modules, output.css, package-lock.json, index.html compilado, _archivo/.
 - No uses webfetch ni búsqueda web.
 - Los agentes NO se invocan entre sí. Al terminar, el productor escribe "Pendiente de QA: <rutas>" y se detiene.
+- qa-check.js se ejecuta una sola vez por tarea, al final, y nunca en bucle.
 - De profile_raw.md lee solo las secciones CONFIRMADO necesarias para la tarea.

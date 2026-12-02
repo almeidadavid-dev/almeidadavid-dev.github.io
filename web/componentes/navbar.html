@@ -1,47 +1,47 @@
 <nav class="barra">
-  <span id="estado" class="hidden md:inline" data-pref="Pedido 0001:" data-pref-key="ui.order_prefix" aria-live="polite">Pedido 0001: recibido</span>
+  <span id="estado" data-pref="Pedido 0001:" data-pref-key="ui.order_prefix" aria-live="polite"></span>
   
-  <a href="#" class="logo font-display font-extrabold text-lg md:hidden" data-i18n="brand.name">David Almeida</a>
+  <a href="#" class="logo font-display font-extrabold text-lg md:hidden" data-i18n="brand.name"></a>
 
-  <div class="flex items-center gap-2 ml-auto">
+  <div class="flex items-center gap-2 md:gap-5 ml-auto">
     <!-- Anclas de navegación principales -->
     <div class="hidden md:flex items-center gap-4 text-xs font-mono">
-      <a href="#sobre-mi" data-i18n="nav.about" class="text-tenue hover:text-texto transition-colors">Sobre Mí</a>
-      <a href="#expertise" data-i18n="nav.services" class="text-tenue hover:text-texto transition-colors">Áreas de Expertise</a>
-      <a href="#proyectos" data-i18n="nav.projects" class="text-tenue hover:text-texto transition-colors">Proyectos</a>
-      <a href="#trayectoria" data-i18n="nav.timeline" class="text-tenue hover:text-texto transition-colors">Trayectoria</a>
-      <a href="#contacto" data-i18n="nav.contact" class="text-tenue hover:text-texto transition-colors">Contacto</a>
+      <a href="#sobre-mi" data-i18n="nav.about" class="text-tenue hover:text-texto transition-colors"></a>
+      <a href="#expertise" data-i18n="nav.services" class="text-tenue hover:text-texto transition-colors"></a>
+      <a href="#proyectos" data-i18n="nav.projects" class="text-tenue hover:text-texto transition-colors"></a>
+      <a href="#trayectoria" data-i18n="nav.timeline" class="text-tenue hover:text-texto transition-colors"></a>
+      <a href="#contacto" data-i18n="nav.contact" class="text-tenue hover:text-texto transition-colors"></a>
     </div>
 
-    <button type="button" id="traza" class="hidden md:inline-flex" aria-pressed="false" data-i18n="ui.traceability">Trazabilidad</button>
-    <button type="button" id="tema" data-i18n="ui.theme">Ceniza / Plano</button>
+    <button type="button" id="traza" class="inline-flex" aria-pressed="false" data-i18n="ui.traceability.label"></button>
+    <button type="button" id="tema" data-i18n="ui.theme"></button>
     
     <!-- Selector i18n -->
-    <div class="flex items-center gap-1 bg-capa border border-linea p-0.5">
+    <div class="flex items-center gap-1 bg-capa border border-linea p-0.5 md:ml-4">
       <button type="button" data-set-lang="es" class="px-2 py-1 text-xs font-mono text-tenue hover:text-texto hover:bg-linea transition-colors">ES</button>
       <button type="button" data-set-lang="en" class="px-2 py-1 text-xs font-mono text-tenue hover:text-texto hover:bg-linea transition-colors">EN</button>
     </div>
 
     <!-- Dropdown Descargar CV -->
-    <details class="relative hidden md:block">
+    <details class="relative hidden md:block md:ml-4">
       <summary class="cursor-pointer list-none inline-flex items-center gap-1.5 px-3 py-2 border border-trazo bg-capa text-texto text-xs font-medium hover:bg-linea transition-colors">
-        <span data-i18n="btn.cv">Descargar CV</span>
+        <span data-i18n="btn.cv"></span>
         <svg class="w-4 h-4 ml-1 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
       </summary>
       <div class="absolute right-0 mt-2 w-64 bg-capa border border-linea p-2 z-50 text-xs space-y-1">
-        <a href="../outputs/cv_contable_final.pdf" download data-cv="contable" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="./cv/cv_contable_final.pdf" download data-cv="contable" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
-          Variante 1: Finanzas &amp; Controller
+          <span data-i18n="ui.cv.variant_1"></span>
         </a>
-        <a href="../outputs/cv_hibrido_final.pdf" download data-cv="hibrido" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="./cv/cv_hibrido_final.pdf" download data-cv="hibrido" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
-          Variante 2: Operaciones &amp; E-commerce
+          <span data-i18n="ui.cv.variant_2"></span>
         </a>
-        <a href="../outputs/cv_creativo_final.pdf" download data-cv="frontend" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
+        <a href="./cv/cv_creativo_final.pdf" download data-cv="frontend" class="flex items-center gap-2 px-3 py-2 text-texto hover:bg-linea transition-colors">
           <svg class="w-4 h-4 text-trazo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V3m0 0l-4 4m4-4l4 4M9 18h6"></path></svg>
-          Variante 3: Frontend &amp; Web
+          <span data-i18n="ui.cv.variant_3"></span>
         </a>
       </div>
     </details>
@@ -52,22 +52,22 @@
 
   <!-- Panel Menú Móvil Desplegable -->
   <div data-nav-menu class="hidden absolute top-full left-0 right-0 bg-capa border-b border-linea p-4 z-50 md:hidden flex flex-col gap-2 font-mono text-xs">
-    <a href="#sobre-mi" data-i18n="nav.about" class="py-2 text-tenue hover:text-texto border-b border-linea">Sobre Mí</a>
-    <a href="#expertise" data-i18n="nav.services" class="py-2 text-tenue hover:text-texto border-b border-linea">Áreas de Expertise</a>
-    <a href="#proyectos" data-i18n="nav.projects" class="py-2 text-tenue hover:text-texto border-b border-linea">Proyectos</a>
-    <a href="#trayectoria" data-i18n="nav.timeline" class="py-2 text-tenue hover:text-texto border-b border-linea">Trayectoria</a>
-    <a href="#contacto" data-i18n="nav.contact" class="py-2 text-tenue hover:text-texto border-b border-linea">Contacto</a>
+    <a href="#sobre-mi" data-i18n="nav.about" class="py-2 text-tenue hover:text-texto border-b border-linea"></a>
+    <a href="#expertise" data-i18n="nav.services" class="py-2 text-tenue hover:text-texto border-b border-linea"></a>
+    <a href="#proyectos" data-i18n="nav.projects" class="py-2 text-tenue hover:text-texto border-b border-linea"></a>
+    <a href="#trayectoria" data-i18n="nav.timeline" class="py-2 text-tenue hover:text-texto border-b border-linea"></a>
+    <a href="#contacto" data-i18n="nav.contact" class="py-2 text-tenue hover:text-texto border-b border-linea"></a>
     
     <div class="py-2 flex flex-col gap-2">
-      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="ui.traceability">Trazabilidad</span>
-      <button type="button" id="traza-movil" class="btn text-left justify-start" data-i18n="ui.traceability">Activar Trazabilidad</button>
+      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="ui.traceability.label"></span>
+      <button type="button" id="traza-movil" class="btn text-left justify-start" data-i18n="ui.traceability.action"></button>
     </div>
 
     <div class="py-2 flex flex-col gap-2">
-      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="btn.cv">Descargar CV</span>
-      <a href="../outputs/cv_contable_final.pdf" download class="py-2 text-texto">Variante 1: Finanzas &amp; Controller</a>
-      <a href="../outputs/cv_hibrido_final.pdf" download class="py-2 text-texto">Variante 2: Operaciones &amp; E-commerce</a>
-      <a href="../outputs/cv_creativo_final.pdf" download class="py-2 text-texto">Variante 3: Frontend &amp; Web</a>
+      <span class="text-[0.6rem] text-tenue uppercase" data-i18n="btn.cv"></span>
+      <a href="./cv/cv_contable_final.pdf" download data-cv="contable" class="py-2 text-texto"><span data-i18n="ui.cv.variant_1"></span></a>
+      <a href="./cv/cv_hibrido_final.pdf" download data-cv="hibrido" class="py-2 text-texto"><span data-i18n="ui.cv.variant_2"></span></a>
+      <a href="./cv/cv_creativo_final.pdf" download data-cv="frontend" class="py-2 text-texto"><span data-i18n="ui.cv.variant_3"></span></a>
     </div>
   </div>
 </nav>

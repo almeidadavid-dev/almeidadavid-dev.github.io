@@ -19,6 +19,8 @@
 
     // Trazabilidad: cada cifra con data-fuente muestra su origen
     const botonesTraza = $$('#traza, #traza-movil');
+    document.body.classList.add('traza');
+    botonesTraza.forEach(b => b.setAttribute('aria-pressed', 'true'));
     botonesTraza.forEach(btn => {
       btn.addEventListener('click', e => {
         const on = document.body.classList.toggle('traza');
@@ -50,7 +52,7 @@
       const a = $('.st.act'); 
       if (a && est) {
         const pref = getT(est.dataset.prefKey || est.dataset.pref);
-        const status = getT('ui.' + a.dataset.est);
+        const status = getT(a.dataset.estKey || 'ui.' + a.dataset.est);
         est.textContent = pref + ' ' + status;
       }
     };
@@ -62,7 +64,11 @@
       const s = x.target;
       sts.forEach(o => { o.classList.remove('act'); if (o._li) o._li.classList.remove('act'); });
       s.classList.add('act'); if (s._li) s._li.classList.add('act');
-      if (est) est.textContent = (est.dataset.pref || '') + ' ' + (s.dataset.est || '');
+      if (est) {
+        const pref = getT(est.dataset.prefKey || est.dataset.pref || '');
+        const status = getT(s.dataset.estKey || s.dataset.est || '');
+        est.textContent = pref + ' ' + status;
+      }
       s.querySelectorAll('.n[data-n]').forEach(n => {
         if (n.dataset.hecho) return; n.dataset.hecho = 1;
         const v = +n.dataset.n;

@@ -1,4 +1,38 @@
+# ==========================================
+# REGLAS DE PRIVACIDAD Y EXCLUSIONES DE GIT
+# Proyecto: Branding Profesional & Web — David Almeida
+# ==========================================
+
+# Dependencias y paquetes
 node_modules/
 .opencode/node_modules/
+web/node_modules/
+
+# Archivos compilados y entregables generados
+# web/dist/ se gestiona en el repo independiente web/
+# outputs/*.pdf  <-- Permitidos en git para garantizar su disponibilidad en despliegues Netlify sin Chrome/Edge
+
+# Archivos de sistema y logs
 .DS_Store
 Thumbs.db
+*.log
+err.log
+
+# Archivos temporales de desarrollo y pruebas
+test_linea.txt
+Regado_por_ahi/
+_archivo/.qa-cache.json
+
+# Entornos y configuración local IDE
+.vscode/
+.opencode/
+.env
+.env.local
+.env.*.local
+
+# Backups y snapshots
+*_pre_*/
+backup_*/
+
+# Repo anidado web/ (gestión independiente para GitHub Pages)
+web/.git/

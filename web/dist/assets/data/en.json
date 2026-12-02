@@ -1,0 +1,239 @@
+{
+  "head": {
+    "title": "David Almeida | Finance, Operations & Frontend"
+  },
+  "brand": {
+    "name": "David Almeida",
+    "role": "Controller, Operations & Frontend"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Expertise",
+    "projects": "Projects",
+    "timeline": "Experience",
+    "contact": "Contact"
+  },
+  "btn": {
+    "cv": "Download CV",
+    "contact": {
+      "main": "Contact",
+      "footer": "Direct Contact"
+    }
+  },
+  "hero": {
+    "eyebrow": "Operational Finance & Frontend Development",
+    "title": "The bridge between financial control and code",
+    "description": "Bachelor in Accounting & Finance with 10+ years combining accounting direction, cost optimization (pricing/recipe costing), e-commerce operations, and ROI-driven static web development.",
+    "cta": {
+      "primary": "View Projects",
+      "secondary": "Direct Contact"
+    },
+    "badge": "Available for international remote projects"
+  },
+  "about": {
+    "eyebrow": "Hybrid Profile & Operational Resilience",
+    "title": "Strategic Vision, Numerical Control, and Technical Execution",
+    "p1": "I don't just build lightning-fast websites; I understand firsthand whether a business model or e-commerce is financially sustainable. My background in Accounting and Finance (Univ. of Havana, 2014) pairs with over a decade auditing balance sheets, configuring ERPs (Odoo), and optimizing margins through technical recipe costing.",
+    "p2": "Accustomed to operating in complex, resource-constrained environments, I bring a data-driven mindset, ethical rigor, the ability to audit massive inventories (10,000+ SKUs), and the skill to build static web solutions without heavy dependencies or superfluous costs to European SMBs. I am currently developing Trazio Studio (static websites in production) and directing the technical development and editorial management of Blog Almeida Arte (Astro 5 + content collections), a joint project with my father — an art appraiser with 40+ years of experience — where I manage publishing, the content calendar and the full digital strategy.",
+    "stat1": {
+      "num": "10+",
+      "label": "Years of Cumulative Experience"
+    },
+    "stat2": {
+      "num": "10,000+",
+      "label": "SKUs Audited in Inventories"
+    },
+    "stat3": {
+      "num": "12",
+      "label": "B2B Projects (GESIN)"
+    }
+  },
+  "services": {
+    "eyebrow": "Core Competencies",
+    "title": "Three Layers of Value for Your Business",
+    "card1": {
+      "title": "Operational Finance & Management Control",
+      "desc": "Comprehensive accounting direction, balance sheet cleanup, cash flow management, corporate liquidation, and tax compliance.",
+      "f1": "Multi-level recipe costing & cost sheets (50+ references)",
+      "f2": "Odoo ERP configuration (Accounting, HR, Warehouse)",
+      "f3": "Machine/hour cost restructuring & pricing strategy"
+    },
+    "card2": {
+      "title": "Operations Management & E-commerce",
+      "desc": "End-to-end management of digital businesses & light manufacturing: massive inventories, order fulfillment, suppliers, and prepress.",
+      "f1": "E-commerce catalog management on WooCommerce (WordPress)",
+      "f2": "Massive stock auditing & international consignment control",
+      "f3": "Vectorial production design (CorelDRAW) & die-cutting"
+    },
+    "card3": {
+      "title": "Frontend Development & Automation",
+      "desc": "Maximally optimized web development using semantic HTML5, Tailwind CSS, and Vanilla JS, maintenance-free.",
+      "f1": "Static web architecture with custom Node.js build engines",
+      "f2": "Native i18n engines & 3G/4G optimized interfaces",
+      "f3": "Automation with custom scripts & AI integration",
+      "f4": "Editorial content management (calendar, publishing, email marketing)"
+    }
+  },
+  "projects": {
+    "eyebrow": "Selected Portfolio",
+    "title": "Real Cases: From Numbers to Code",
+    "p1": {
+      "title": "Fabrikios — Graphic Production",
+      "role": "Co-Founder & E-commerce Operations Manager",
+      "desc": "Personalized stationery & B2B/B2C graphic shop. End-to-end operations, WooCommerce backend with custom PHP/CSS snippet plugin, on-page SEO, and organic reach (2,000-4,000 interactions/month). Dispatching 50-60 peak orders/month handled via direct messaging due to local banking constraints.",
+      "tag1": "WooCommerce",
+      "tag2": "Recipe Costing & Pricing",
+      "tag3": "On-Page SEO / AIDA",
+      "tag4": "CorelDRAW Prepress"
+    },
+    "p2": {
+      "title": "Trazio Studio — Static Web Development",
+      "role": "Lead Web Architect & Creator",
+      "desc": "Web development study focused on peak performance and fast loading times. Implementation of static architecture using semantic HTML5, Tailwind CSS CLI, Vanilla JS, and a custom Node.js script (compilar.js) for modular component injection, native bilingual i18n, and zero hosting overhead.",
+      "tag1": "HTML5 / Tailwind CLI",
+      "tag2": "Vanilla JS (ES6+)",
+      "tag3": "Node.js Compiler",
+      "tag4": "Static Architecture"
+    },
+    "p3": {
+      "title": "Quota S.R.L. — Odoo ERP Implementation",
+      "role": "Financial & Operations Director",
+      "desc": "Full Odoo ERP setup and implementation for a 12-14 employee SMB: Accounting, Warehouse, International Consignment, HR, and Cash modules. Built automated bridges between Odoo exports and dynamic Excel models for official Financial Statement filings.",
+      "tag1": "Odoo ERP",
+      "tag2": "Treasury / Cash Flow",
+      "tag3": "Import Cost Sheets",
+      "tag4": "Excel Financial Models"
+    },
+    "p4": {
+      "title": "GESIN — 5+ Years as Partner in Auditing & Balance Sheets",
+      "role": "Accounting, Financial & Inventory Consultant (Partner)",
+      "desc": "Over 5.5 years as partner in a B2B services cooperative. Started with massive physical inventories (10,000+ accumulated SKUs, 7,000 in initial hospital supply project), evolving into account, balance and ledger cleanup, relational Excel models, and financial reports for tax review before fiscal authorities. Executed 12+ B2B projects for corporations and public companies.",
+      "tag1": "10,000+ SKUs",
+      "tag2": "Balance Sheet Cleanup",
+      "tag3": "Tax Reports",
+      "tag4": "12+ B2B Projects"
+    },
+    "p5": {
+      "title": "As Café & Avanz — Costing, Payroll & Cash Control",
+      "role": "Cost Analyst & Lead Accountant",
+      "desc": "Cost system design with 50+ technical recipe costings and Axispos ERP in a gourmet restaurant (As Café). At a graphic arts workshop (Avanz): accounting records reconstruction, machine/hour cost sheets, cash vault control, and payroll settlement for 15 workers. Lower-profile operational experiences but with direct application of cost control and treasury management.",
+      "tag1": "50+ Recipe Costings",
+      "tag2": "Payroll 15",
+      "tag3": "Cash Control",
+      "tag4": "Axispos ERP"
+    },
+    "p6": {
+      "title": "Blog Almeida Arte — Technical Publishing",
+      "role": "Technical Architect & Content Manager",
+      "desc": "Professional publishing project with a 40+ year veteran art appraiser, live at blog.almeidaarte.com. Built on Astro 5 with typed content collections (TypeScript), advanced taxonomy (5 sections, 40+ articles with state pipeline) and full operational management: editorial calendar, publishing, email marketing and AI-assisted multimedia editing. Automatic RSS/sitemap.",
+      "tag1": "Astro 5",
+      "tag2": "Content Collections",
+      "tag3": "TypeScript",
+      "tag4": "Content Operations"
+    }
+  },
+  "timeline": {
+    "eyebrow": "Career History",
+    "title": "10+ Years of Continuous Experience",
+    "job1": {
+      "date": "Apr 2024 – Present",
+      "role": "Co-Founder & E-commerce Operations Manager",
+      "company": "Fabrikios — Graphic Production",
+      "desc": "Operational management, catalog optimization, unit cost control, vector design in CorelDRAW, and technical setup of WooCommerce online store."
+    },
+    "job2": {
+      "date": "Jan 2022 – May 2024",
+      "role": "Financial & Operations Director (Co-Founder)",
+      "company": "Quota S.R.L.",
+      "desc": "Accounting and administrative leadership for 12-14 employees. Full Odoo ERP setup, import cost sheet design, and treasury management."
+    },
+    "job3": {
+      "date": "May 2022 – Nov 2023",
+      "role": "Lead Accountant & Payroll Manager (Parallel project)",
+      "company": "Avanz Creative Group",
+      "desc": "Accounting audit, historical record reconstruction in Excel, machine/hour pricing restructuring, and payroll management for 15 workers."
+    },
+    "job4": {
+      "date": "Oct 2021 – Apr 2024",
+      "role": "Financial Controller (Cooperative Partner)",
+      "company": "J.M. Galardi Construction Cooperative",
+      "desc": "Financial Accountant of the cooperative: full accounting, treasury, process/project costing, and payroll management. Design and execution of the complete liquidation, dissolution and legal closure procedure before tax authorities, with notarized equity distribution model and fixed asset valuation."
+    },
+    "job5": {
+      "date": "Aug 2016 – Jan 2022",
+      "role": "Accounting, Financial & Inventory Consultant (Partner)",
+      "company": "GESIN — Integrated Services Management",
+      "desc": "Audit of massive inventories (10,000+ accumulated SKUs), subledger balance cleanup, relational Excel models, and loss tax regularization."
+    },
+    "job6": {
+      "date": "Apr 2019 – Aug 2019",
+      "role": "Cost & Inventory Analyst (Specific project)",
+      "company": "As Café Restaurant",
+      "desc": "Cost system design, 50+ technical recipe costings (food/cocktails), Axispos ERP configuration, and stock control protocols."
+    },
+    "job7": {
+      "date": "Sep 2014 – Jul 2016",
+      "role": "Public Finance Specialist",
+      "company": "University of Havana — Economy Directorate",
+      "desc": "Budget inspection, treasury control, and inventory supervision across university faculties."
+    }
+  },
+  "contact": {
+    "eyebrow": "Let's Talk Numbers and Code",
+    "title": "Ready to Bring Solvency to Your Project",
+    "subtitle": "Seeking to join SMBs or agencies that value precision, cost control, and tech efficiency.",
+    "availability": "Immediate availability for remote projects and collaboration.",
+    "email": { "label": "Professional Email" },
+    "phone": { "label": "Direct Phone" },
+    "location": {
+      "label": "Location / Relocation",
+      "value": "Havana, Cuba"
+    },
+    "github": { "label": "GitHub ↗" },
+    "linkedin": { "label": "LinkedIn ↗" }
+  },
+  "footer": {
+    "rights": "© {year} David Almeida Fernández. All rights reserved.",
+    "credits": "Identity \"From order to entry\" · HTML5 / Tailwind CLI / Vanilla JS"
+  },
+  "ui": {
+    "links": "Links",
+    "cv": {
+      "contable": { "title": "Accounting / Financial CV", "desc": "Treasury, ERP, Balance Sheets, Costing" },
+      "hibrido": { "title": "Hybrid / Operations CV", "desc": "SMB Management, E-commerce, Logistics" },
+      "creativo": { "title": "Creative / Frontend CV", "desc": "HTML5, Tailwind, Web Optimization" },
+      "variant_1": "Variant 1: Finance & Controller",
+      "variant_2": "Variant 2: Operations & E-commerce",
+      "variant_3": "Variant 3: Frontend & Web"
+    },
+    "order_prefix": "Order 0001:",
+    "traceability": {
+      "label": "Traceability",
+      "action": "Activate Traceability"
+    },
+    "theme": "Ash / Plan",
+    "source": "Source:",
+    "recibido": "received",
+    "perfilado": "profiled",
+    "costeado": "costed",
+    "automatizado": "automated",
+    "contabilizado": "booked",
+    "entregado": "delivered",
+    "panel": {
+      "inicio": "Home",
+      "perfil": "Profile",
+      "expertise": "Expertise",
+      "proyectos": "Projects",
+      "trayectoria": "Experience",
+      "contacto": "Contact"
+    },
+    "entrada": "Entry",
+    "lente": {
+      "label": "View as:",
+      "todo": "All",
+      "contable": "Accounting",
+      "operaciones": "Operations & E-commerce",
+      "frontend": "Frontend & Automation"
+    }
+  }
+}

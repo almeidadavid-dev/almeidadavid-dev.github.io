@@ -18,7 +18,7 @@ Controller de Gestión & Operaciones E-commerce | Lic. en Contabilidad | Paramet
 - **Variante Operaciones E-commerce / Digital:**  
   `Responsable de Operaciones E-commerce | Lic. en Contabilidad | WooCommerce, ERP Odoo & Inventarios Masivos (+10.000 SKUs) | Bootstrapping`
 - **Variante Híbrida Frontend & Tech:**  
-  `Frontend Web Architect & FinOps | Lic. en Contabilidad | HTML5, Tailwind CLI, Vanilla JS (PageSpeed 98-100) & Automatización con Python`
+   `Frontend Web Architect & FinOps | Lic. en Contabilidad | HTML5, Tailwind CLI, Vanilla JS & Automatización con Python`
 
 ---
 
@@ -43,15 +43,16 @@ Tres pilares comprobados en mi trayectoria:
 - Reestructuración de pricing, márgenes brutos y tarifas de taller/producción gráfica (CorelDRAW + troquelado).
 
 💻 TECNOLOGÍA FRONTEND Y AUTOMATIZACIÓN (TRAZIO STUDIO)
-- Arquitectura de webs estáticas ultraligeras en HTML5 semántico, Tailwind CSS CLI y Vanilla JavaScript (Google PageSpeed 98-100).
+- Arquitectura de webs estáticas ultraligeras en HTML5 semántico, Tailwind CSS CLI y Vanilla JavaScript (estudio operativo desde agosto 2026; proyectos web desde enero 2024).
 - Desarrollo de compiladores estáticos modulares en Node.js y motores i18n nativos bilingües.
-- Extracción de datos comerciales mediante Web Scraping en Python e integración de flujos de productividad con Inteligencia Artificial.
+- 2 portafolios propios en producción y Blog Almeida Arte: proyecto editorial en Astro 5 (content collections + TypeScript) con gestión completa de contenidos (40+ artículos, calendario editorial, email marketing) en colaboración con tasador de arte de 40+ años. Desplegado en subdominio propio (Cloudflare).
+- Automatización de flujos de productividad con Inteligencia Artificial.
 
-🎯 MI ESTILO DE TRABAJO (PERFIL DISC C/D)
+🎯 MI ESTILO DE TRABAJO
 Rigor analítico, asertividad y ética intachable. Me caracterizo por defender decisiones estratégicas basadas en datos e indicadores numéricos (ROI), trabajar con autonomía en Pymes ágiles (10 a 50 colaboradores) e interactuar directamente con Dirección para prevenir riesgos fiscales u operativos.
 
 📍 SITUACIÓN Y DISPONIBILIDAD
-Nacionalidad española de origen (disponibilidad de incorporación directa e inmediata sin requerir patrocinio de visado). Traslado planificado a España (~2027).
+Reubicación prevista para 2027 (disponibilidad de incorporación directa e inmediata). <!-- TODO-CIUDADANIA: reemplazar con literal cuando llegue el trámite -->
 
 ✉️ Contacto directo: dalmeida.cu@gmail.com
 💻 GitHub: github.com/dalmeida90 | github.com/traziostudio
@@ -92,7 +93,7 @@ Nacionalidad española de origen (disponibilidad de incorporación directa e inm
 
 ---
 
-### 4. Controlador Financiero (Controller)
+### 4. Controlador Financiero (Controller) — Socio de la cooperativa
 **CNA Cooperativa de Construcción y Montaje J.M. Galardi** | Octubre 2021 – Abril 2024  
 *La Habana, Cuba (Consultoría y gestión paralela / Obras de alta especialización)*
 - Dirección del proceso contable-financiero y auditoría de costes por proyecto de ejecución (cartelería de gran formato, museografía y stands).
@@ -102,7 +103,7 @@ Nacionalidad española de origen (disponibilidad de incorporación directa e inm
 
 ---
 
-### 5. Consultor Contable, Financiero y de Inventarios
+### 5. Consultor Contable, Financiero y de Inventarios (Socio ejecutivo)
 **GESIN — Gestión de Servicios Integrales** | Agosto 2016 – Enero 2022  
 *La Habana, Cuba (Consultoría B2B)*
 - Dirección y ejecución de auditorías contables y de almacén en más de 12 proyectos B2B para corporaciones y entidades públicas.
@@ -139,9 +140,9 @@ Para maximizar la indexación en búsquedas de reclutadores en España, seleccio
 3. **Operaciones & E-commerce:**  
    `Dirección de Operaciones` · `Gestión de E-commerce` · `WooCommerce` · `WordPress` · `Control de Inventarios` · `Gestión de Almacenes` · `Gestión de Proveedores` · `Consignación Internacional` · `Gestión de Nóminas`
 4. **Desarrollo Web & Tech:**  
-   `Desarrollo Web Frontend` · `HTML5` · `Tailwind CSS` · `JavaScript (Vanilla ES6+)` · `Node.js` · `Web Performance Optimization (WPO)` · `Google PageSpeed` · `Git / GitHub` · `i18n / Internacionalización`
+   `Desarrollo Web Frontend` · `HTML5` · `Tailwind CSS` · `Astro 5` · `Content Collections` · `TypeScript` · `JavaScript (Vanilla ES6+)` · `Node.js` · `Web Performance Optimization` · `Git / GitHub` · `i18n / Internacionalización` · `Gestión de Contenidos` · `Content Strategy` · `Email Marketing` · `Calendario Editorial`
 5. **Marketing Digital, Diseño & Automatización:**  
-   `SEO On-Page` · `Copywriting AIDA` · `CorelDRAW` · `Diseño de Producción / Preprensa` · `Silhouette Cameo` · `Web Scraping` · `Python` · `Inteligencia Artificial aplicada` · `Data-Driven Decision Making`
+   `SEO On-Page` · `Copywriting AIDA` · `CorelDRAW` · `Diseño de Producción / Preprensa` · `Silhouette Cameo` · `Automatización con IA` · `Data-Driven Decision Making`
 
 ---
 
@@ -152,10 +153,14 @@ Para transformar el perfil de LinkedIn en una herramienta de conversión laboral
 1. **Enlace 1 — Portafolio Web Interactivo:**  
    *Título:* `Portafolio Técnico Personal | David Almeida (Finanzas + Tech)`  
    *URL:* `https://dalmeida.github.io/` (o dominio custom cuando esté desplegado)  
-   *Descripción:* Web estática construida en HTML5/Tailwind/JS con rendimiento PageSpeed 98-100 y selector i18n.
+   *Descripción:* Web estática construida en HTML5/Tailwind/JS con selector i18n.
 2. **Documento PDF 1 — CV Variante Controller / Financiero:**  
    *Título:* `Currículum Vitae — Especialista en Control de Gestión, ERP y Tesorería (PDF)`  
    *Descripción:* Experiencia contable-financiera detallada y verificada (+10 años).
 3. **Documento PDF 2 — CV Variante Híbrido / Operaciones & E-commerce:**  
    *Título:* `Currículum Vitae — Responsable de Operaciones Pyme & E-commerce (PDF)`  
    *Descripción:* Enfoque en dirección operativa, Odoo ERP, WooCommerce e inventarios masivos.
+4. **Enlace — Blog Almeida Arte (proyecto editorial en producción):**  
+   *Título:* `Blog Almeida Arte — Astro 5 + Gestión Editorial`  
+   *URL:* `https://blog.almeidaarte.com`  
+   *Descripción:* Proyecto editorial técnico conjunto con tasador de arte (40+ años). Astro 5, content collections, 40+ artículos gestionados, email marketing.

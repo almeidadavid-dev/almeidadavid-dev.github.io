@@ -62,6 +62,39 @@ function reemplazarPlaceholders(html, siteUrl, buildDate) {
     .replace(/\{\{BUILD_DATE\}\}/g, buildDate);
 }
 
+function cargarI18n() {
+  const loaderPath = path.join(__dirname, 'assets', 'js', 'i18n-data.js');
+  return require(loaderPath);
+}
+
+function generarBundleI18n(i18n) {
+  // Embebe los diccionarios (ES + EN) en dist para eliminar la dependencia de
+  // fetch() en el navegador: funciona también bajo file:// y sin carrera de carga.
+  const destino = path.join(DIR_OUTPUT, 'assets', 'js', 'i18n-data.js');
+  const contenido = `/* GENERADO AUTOMÁTICAMENTE por compilar.js — NO EDITAR.
+ * Diccionario i18n embebido (ES + EN). Fuente única de verdad: web/assets/data/*.json
+ */
+window.i18nData = ${JSON.stringify(i18n, null, 2)};
+window.i18nReady = true;
+`;
+  fs.writeFileSync(destino, contenido, 'utf-8');
+}
+
+function inyectarTraducciones(html, traducciones) {
+  // Pre-render ES en el contenido visible (SEO / primer pintado sin JS).
+  // IMPORTANTE: NO se tocan los atributos data-*-key (data-pref-key, data-est-key,
+  // data-nombre-key). Deben conservar la CLAVE para que pedido.js pueda re-traducir
+  // dinámicamente al cambiar de idioma (ES <-> EN).
+  return html.replace(/(data-i18n="([^"]+)"[^>]*>)([^<]*)(<)/g, (match, prefix, key, oldContent, suffix) => {
+    const val = traducciones[key];
+    if (val !== undefined) {
+      const safeVal = val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return prefix + safeVal + suffix;
+    }
+    return match;
+  });
+}
+
 function generarRobots(siteUrl) {
   return `User-agent: *
 Allow: /
@@ -95,10 +128,26 @@ function prepararDist() {
   fs.mkdirSync(path.join(DIR_OUTPUT, 'assets', 'css'), { recursive: true });
 }
 
-function copiarAssets() {
+function asegurarPdfs() {
+  // Verifica que existan los PDFs en assets/cv/ (fuente única dentro del repo web).
+  // Best-effort: solo avisa, no aborta la compilación.
+  const rutaCv = path.join(DIR_ASSETS, 'cv');
+  const esperados = ['cv_contable_final.pdf', 'cv_hibrido_final.pdf', 'cv_creativo_final.pdf'];
+  const faltan = esperados.filter(f => !fs.existsSync(path.join(rutaCv, f)));
+  if (faltan.length > 0) {
+    console.warn(`[compilar.js] ⚠ Faltan PDFs de CV en assets/cv/: ${faltan.join(', ')}`);
+  }
+}
+
+function copiarAssets(isProd) {
+  asegurarPdfs();
   const jsSrc = path.join(DIR_ASSETS, 'js');
   const jsDst = path.join(DIR_OUTPUT, 'assets', 'js');
   if (fs.existsSync(jsSrc)) fs.cpSync(jsSrc, jsDst, { recursive: true });
+
+  const dataSrc = path.join(DIR_ASSETS, 'data');
+  const dataDst = path.join(DIR_OUTPUT, 'assets', 'data');
+  if (fs.existsSync(dataSrc)) fs.cpSync(dataSrc, dataDst, { recursive: true });
 
   const imgSrc = path.join(DIR_ASSETS, 'img');
   if (fs.existsSync(imgSrc)) {
@@ -108,6 +157,31 @@ function copiarAssets() {
   const fontsSrc = path.join(DIR_ASSETS, 'fonts');
   if (fs.existsSync(fontsSrc)) {
     fs.cpSync(fontsSrc, path.join(DIR_OUTPUT, 'assets', 'fonts'), { recursive: true });
+  }
+
+// Copiar PDFs de CV desde assets/cv/ a dist/cv/
+  const cvSrc = path.join(DIR_ASSETS, 'cv');
+  const cvDst = path.join(DIR_OUTPUT, 'cv');
+  const pdfsEsperados = ['cv_contable_final.pdf', 'cv_hibrido_final.pdf', 'cv_creativo_final.pdf'];
+  if (fs.existsSync(cvSrc)) {
+    if (!fs.existsSync(cvDst)) fs.mkdirSync(cvDst, { recursive: true });
+    for (const f of fs.readdirSync(cvSrc)) {
+      if (f.endsWith('.pdf')) {
+        fs.cpSync(path.join(cvSrc, f), path.join(cvDst, f), { force: true });
+      }
+    }
+  }
+  for (const pdf of pdfsEsperados) {
+    const pdfPath = path.join(cvDst, pdf);
+    if (!fs.existsSync(pdfPath)) {
+      const msg = `PDF no encontrado: ${pdf}`;
+      if (isProd) {
+        console.error(`[compilar.js] ❌ ${msg}`);
+        includeErrors++;
+      } else {
+        console.warn(`[compilar.js] ⚠ ${msg}`);
+      }
+    }
   }
 }
 
@@ -132,6 +206,8 @@ function compilar() {
   const archivos = fs.readdirSync(DIR_PLANTILLAS);
   let totalCompilados = 0;
   const htmlFiles = [];
+  const i18n = cargarI18n();
+  const traducciones = i18n.es || {};
 
   archivos.forEach((archivo) => {
     if (archivo.endsWith('.template.html')) {
@@ -141,7 +217,8 @@ function compilar() {
 
       const contenidoTemplate = fs.readFileSync(rutaTemplate, 'utf-8');
       const htmlConIncludes = procesarInclusiones(contenidoTemplate, rutaTemplate);
-      const htmlFinal = reemplazarPlaceholders(htmlConIncludes, siteUrl, buildDate);
+      const htmlConTraducciones = inyectarTraducciones(htmlConIncludes, traducciones);
+      const htmlFinal = reemplazarPlaceholders(htmlConTraducciones, siteUrl, buildDate);
 
       fs.writeFileSync(rutaSalida, htmlFinal, 'utf-8');
       console.log(`  ✅ ${archivo} ➔ dist/${nombreSalida}`);
@@ -150,7 +227,8 @@ function compilar() {
     }
   });
 
-  copiarAssets();
+  copiarAssets(isProd);
+  generarBundleI18n(i18n);
 
   const robotsPath = path.join(DIR_OUTPUT, 'robots.txt');
   fs.writeFileSync(robotsPath, generarRobots(siteUrl), 'utf-8');

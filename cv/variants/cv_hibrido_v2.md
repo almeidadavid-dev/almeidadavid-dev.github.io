@@ -1,6 +1,5 @@
 # DAVID ALMEIDA FERNÁNDEZ
 dalmeida.cu@gmail.com | +53 53200426 | linkedin.com/in/dalmeida | github.com/dalmeida90
-Nacionalidad española (plena disponibilidad de incorporación y residencia en España)
 
 ---
 
@@ -40,7 +39,7 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia combin
 - Diseño de fichas de coste complejas de importación: cálculo de aranceles, logística internacional, costes en origen y cobertura de volatilidad multidivisa (EUR/USD/CUP).
 - Gestión operativa de compras, aprovisionamiento y flujo de caja diario para garantizar la continuidad del negocio.
 
-### Consultor de Operaciones, Logística e Inventarios
+### Consultor de Operaciones, Logística e Inventarios (Socio ejecutivo)
 **GESIN — Gestión de Servicios Integrales** | La Habana, Cuba  
 *Agosto 2016 – Enero 2022 (Consultoría externa B2B)*
 - Dirección y ejecución de auditorías de inventario físico acumulado superior a +10.000 SKUs (destacando proyecto inicial de +7.000 SKUs en suministros de construcción hospitalaria y salud).
@@ -62,7 +61,7 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia combin
 - Parametrización de bases de datos y fichas de producto en el ERP Axispos (MicroInvest Warehouse) para sincronización con terminales TPV.
 - Fijación de precios garantizando márgenes brutos del 100% al 250% y creación de protocolos de control de existencias de alta rotación.
 
-### Controller Operativo y Liquidación de Activos
+### Controller Operativo y Liquidación de Activos (Socio de la cooperativa)
 **CNA Galardi** | La Habana, Cuba  
 *Octubre 2021 – Abril 2024 (Consultoría y gestión paralela)*
 - Control de costes de ejecución por proyecto en obras de alta especialización visual.
@@ -72,6 +71,14 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia combin
 **Universidad de La Habana — Dirección de Economía** | La Habana, Cuba  
 *Septiembre 2014 – Julio 2016*
 - Supervisión de inventarios institucionales y control presupuestario de ingresos y gastos.
+
+---
+
+## PROYECTOS DIGITALES PARALELOS
+
+### Arquitecto Técnico & Gestor de Contenidos
+**Trazio Studio — Desarrollo Web Estático** | Agosto 2026 – Presente  
+- Desarrollo de portafolios web estáticos (HTML5 + Tailwind CSS + Vanilla JS) y del **Blog Almeida Arte** (Astro 5): gestión técnica y editorial completa de un proyecto conjunto con experto en tasación de arte (40+ años), incluyendo calendario de contenidos, publicación, email marketing y edición multimedia asistida por IA.
 
 ---
 
@@ -90,4 +97,4 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia combin
 - **E-commerce & CMS:** WooCommerce, WordPress, snippets personalizados en PHP/CSS, arquitectura de catálogos, SEO on-page / AIDA.
 - **Sistemas de Gestión y ERP:** Odoo ERP (Almacén, Inventario, Compras, Consignaciones, Proyectos), Axispos / MicroInvest TPV, Versat Sarasola, Mistral.
 - **Diseño Técnico & Preprensa:** CorelDRAW (matrices vectoriales, imposición, sangrías, mermas), Silhouette Studio (plotter de corte Cameo).
-- **Análisis de Datos y Productividad:** Excel / Google Sheets Avanzado (modelos relacionales, conciliación masiva de stocks), Python aplicado a Web Scraping / extracción de datos comerciales, herramientas de Inteligencia Artificial para productividad operativa.
+- **Análisis de Datos y Productividad:** Excel / Google Sheets Avanzado (modelos relacionales, conciliación masiva de stocks), herramientas de Inteligencia Artificial para productividad operativa.

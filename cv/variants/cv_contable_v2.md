@@ -1,6 +1,5 @@
 # DAVID ALMEIDA FERNÁNDEZ
 dalmeida.cu@gmail.com | +53 53200426 | linkedin.com/in/dalmeida | github.com/dalmeida90
-Nacionalidad española (plena disponibilidad de incorporación y residencia en España)
 
 ---
 
@@ -22,7 +21,7 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia en con
 
 ## EXPERIENCIA PROFESIONAL
 
-### Consultor Contable, Financiero y de Inventarios
+### Consultor Contable, Financiero y de Inventarios (Socio ejecutivo)
 **GESIN — Gestión de Servicios Integrales** | La Habana, Cuba  
 *Agosto 2016 – Enero 2022 (Consultoría externa B2B)*
 - Dirección y ejecución de auditorías y saneamiento contable en más de 12 proyectos B2B para corporaciones y empresas públicas.
@@ -40,7 +39,7 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia en con
 - Creación de puentes de integración automatizada entre Odoo ERP y hojas de cálculo para la elaboración, firma y presentación de Estados Financieros oficiales ante organismos tributarios y estadísticos.
 - Gestión integral de tesorería y depósitos, previsión diaria de cash flow, control de inventario en régimen de consignación con proveedores internacionales y representación ante entidades bancarias.
 
-### Controlador Financiero (Controller)
+### Controlador Financiero (Controller) — Socio de la cooperativa
 **Cooperativa de Construcción y Montaje J.M. Galardi** | La Habana, Cuba  
 *Octubre 2021 – Abril 2024 (Consultoría y gestión paralela)*
 - Dirección del proceso contable-financiero y auditoría de costes por proyecto de ejecución en obras de alta especialización visual y montaje.
@@ -88,4 +87,4 @@ Licenciado en Contabilidad y Finanzas con más de 10 años de experiencia en con
 - **Idiomas:** Español (Nativo) | Inglés (Nivel B2 — Comprensión técnica avanzada y comunicación profesional).
 - **Software Contable y ERP:** Odoo ERP (Contabilidad, Inventario, RRHH), ERP Axispos / MicroInvest, Versat Sarasola, Mistral, Integravisión.
 - **Herramientas de Análisis:** Microsoft Excel / Google Sheets Avanzado (tablas dinámicas, funciones de búsqueda, fórmulas matriciales y modelos relacionales), bases de datos y conciliación masiva.
-- **Otras tecnologías aplicadas:** Automatización de flujos de trabajo con Inteligencia Artificial, nociones de Python aplicadas a datos contables.
+- **Otras tecnologías aplicadas:** Automatización de flujos de trabajo con Inteligencia Artificial.

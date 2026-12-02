@@ -1,11 +1,31 @@
 <link rel="preload" href="./assets/fonts/bigshoulders-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/img/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<meta name="description" content="David Almeida — Controller, Operaciones & Frontend de Alto Rendimiento. +10 años de experiencia. Ciudadano español, disponibilidad inmediata.">
+<meta name="description" content="David Almeida — Controller, Operaciones & Frontend. +10 años de experiencia. Disponibilidad inmediata para proyectos remotos.">
 <meta name="author" content="David Almeida Fernández">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f1115">
+<meta name="google-site-verification" content="UYO6xv73KjtSHkxHF65th0mqS6NpWxywuZWZem9s2YE">
+
+<!-- Preconnect a servicios externos -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5VF5DD7T');</script>
+<!-- End Google Tag Manager -->
+
 <link rel="canonical" href="{{SITE_URL}}">
+<link rel="alternate" hreflang="es" href="{{SITE_URL}}">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}/?lang=en">
+<link rel="alternate" hreflang="x-default" href="{{SITE_URL}}">
 
 <!-- Anti-flicker de Tema -->
 <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}document.documentElement.classList.add('js')</script>
@@ -13,17 +33,25 @@
 <!-- Open Graph / Redes Sociales -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="David Almeida | Finanzas Operativas & Desarrollo Frontend">
-<meta property="og:description" content="Uniendo control financiero riguroso, dirección de operaciones y desarrollo web estático de ultra-alto rendimiento.">
+<meta property="og:description" content="Uniendo control financiero riguroso, dirección de operaciones y desarrollo web estático optimizado.">
 <meta property="og:url" content="{{SITE_URL}}">
-<meta property="og:image" content="{{SITE_URL}}/assets/img/og-image.jpg">
+<meta property="og:site_name" content="David Almeida — Portafolio Técnico">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="{{SITE_URL}}/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="David Almeida — Controller Financiero & Desarrollador Frontend">
 
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="David Almeida | Finanzas Operativas & Desarrollo Frontend">
+<meta name="twitter:description" content="Uniendo control financiero riguroso, dirección de operaciones y desarrollo web estático optimizado.">
+<meta name="twitter:image" content="{{SITE_URL}}/assets/img/og-image.png">
+<meta name="twitter:image:alt" content="David Almeida — Controller Financiero & Desarrollador Frontend">
 
 <link rel="stylesheet" href="./assets/css/output.css">
-<title data-i18n="head.title">David Almeida | Finanzas, Operaciones & Desarrollo Frontend</title>
+<title data-i18n="head.title">David Almeida | Finanzas, Operaciones &amp; Frontend</title>
 
 <!-- Schema.org Structured Data -->
 <script type="application/ld+json">
@@ -36,6 +64,24 @@
       "name": "David Almeida Fernández",
       "jobTitle": "Controller Financiero & Desarrollador Frontend",
       "url": "{{SITE_URL}}",
+      "email": "dalmeida.cu@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "La Habana",
+        "addressCountry": "CU"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Universidad de La Habana"
+      },
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Controller Financiero & Desarrollador Frontend",
+        "occupationLocation": {
+          "@type": "Country",
+          "name": "Cuba"
+        }
+      },
       "sameAs": [
         "https://linkedin.com/in/dalmeida",
         "https://github.com/dalmeida90"
@@ -46,9 +92,23 @@
         "Odoo ERP",
         "E-commerce Operations",
         "Frontend Development",
+        "Astro",
+        "TypeScript",
         "Tailwind CSS",
-        "JavaScript"
+        "JavaScript",
+        "Content Management",
+        "Editorial Workflow",
+        "Email Marketing"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_URL}}/#website",
+      "url": "{{SITE_URL}}",
+      "name": "David Almeida — Portafolio Técnico",
+      "description": "Portafolio profesional de David Almeida: Controller Financiero, Operaciones y Desarrollador Frontend.",
+      "inLanguage": ["es", "en"],
+      "publisher": { "@id": "{{SITE_URL}}/#person" }
     }
   ]
 }
