@@ -141,6 +141,13 @@ function asegurarPdfs() {
 
 function copiarAssets(isProd) {
   asegurarPdfs();
+
+  // Copiar archivos públicos (raíz del sitio: verificación Google, etc.)
+  const publicSrc = path.join(__dirname, 'public');
+  if (fs.existsSync(publicSrc)) {
+    fs.cpSync(publicSrc, DIR_OUTPUT, { recursive: true });
+  }
+
   const jsSrc = path.join(DIR_ASSETS, 'js');
   const jsDst = path.join(DIR_OUTPUT, 'assets', 'js');
   if (fs.existsSync(jsSrc)) fs.cpSync(jsSrc, jsDst, { recursive: true });

@@ -62,7 +62,7 @@ function getHtmlFiles(dir) {
         results = results.concat(getHtmlFiles(filePath));
       }
     } else {
-      if (path.extname(file) === '.html') {
+      if (path.extname(file) === '.html' && !file.startsWith('google')) {
         results.push(filePath);
       }
     }
